@@ -2,78 +2,78 @@
 
 Tier 1 is read every run and must be covered before collection stops. Tier 2 is read every run as extra signal. Tier 3 is read on the first run of each month. `status` is `active`, `paused`, or `excluded`. `last_yield` is the number of candidates whose evidence cited the source in the most recent run. The routine updates `last_yield` and `note`; Stephen edits everything else.
 
-`how_read` values: `reddit` (Reddit RSS endpoints, until 2026-11-13), `tavily` (Reddit posts through the Tavily search API restricted to reddit.com; needs `TAVILY_API_KEY`), `hn` (Algolia API), `rss` (feed URL in `queries`), `fetch` (plain page fetch), `search` (web search with the queries listed).
+`how_read` values: `reddit` (the official Reddit API, only when credentials are set; otherwise the row is skipped and the `tavily` rows cover Reddit), `tavily` (Reddit posts through the Tavily search API restricted to reddit.com; needs `TAVILY_API_KEY`), `hn` (Algolia API), `rss` (feed URL in `queries`), `fetch` (plain page fetch), `search` (web search with the queries listed).
 
 ## Reddit
 
-Reddit stopped self-serve app registration in late 2025, so API credentials exist only if Reddit approves an application (developer request form, submitted 2026-10-27). Reddit announced on 2026-09-30 that RSS feeds end on 2026-11-13 and the public API closes by March 2027 for everyone except approved developers, so from mid-November the RSS path below stops working and every Reddit row will show as failed until credentials exist. With `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` set on the cloud environment, the routine uses the official API at `oauth.reddit.com` (100 requests a minute, every subreddit's top listing and every query). Otherwise it reads RSS: `https://www.reddit.com/r/<sub>/top.rss?t=week&limit=100` and `https://www.reddit.com/r/<sub>/search.rss?q=<query>&restrict_sr=1&sort=new&t=week&limit=50`. The `.json` endpoints return 403 from the cloud sandbox and web search returns no Reddit pages, so RSS is the only path; a failed subreddit is recorded and skipped. Reddit allows about one anonymous RSS request per minute, so the routine fetches the top feed for every subreddit and the query feeds only for the six Claude-specific ones.
+Reddit's RSS feeds ended on 2026-11-13, its `.json` endpoints return 403 from the cloud sandbox, and web search returns no Reddit pages. Self-serve app registration stopped in late 2025, so API credentials exist only if Reddit approves an application (developer request form, submitted 2026-10-27). With `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` set on the cloud environment, the routine reads every row below through the official API at `oauth.reddit.com` (100 requests a minute, every subreddit's top listing and every query). Without them the routine skips these rows and reads Reddit through the Tavily rows in the next section. A skipped row is not a failure. `last_yield` then counts the candidates citing that subreddit through Tavily.
 
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
-| r/ClaudeAI | reddit | 1 | reddit | claude, "claude code", revenue, "saved me", clients | active | 11 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only (yield is citations found through Tavily) |
-| r/ClaudeCode | reddit | 1 | reddit | revenue, MRR, clients, "built a", "saved me" | active | 6 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only (yield is citations found through Tavily) |
-| r/Anthropic | reddit | 1 | reddit | claude, "use case", revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/claude | reddit | 1 | reddit | "use claude", revenue, "saved me" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/claudexplorers | reddit | 1 | reddit | planning, family, kids, "saved me", workflow | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ClaudeHomies | reddit | 1 | reddit | planning, family, kids, "saved me", workflow | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/indiehackers | reddit | 1 | reddit | claude, "claude code", MRR | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/SideProject | reddit | 1 | reddit | claude, "claude code" | active | 2 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only (yield is citations found through Tavily) |
-| r/SaaS | reddit | 1 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/microsaas | reddit | 1 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/VibeCodingSaaS | reddit | 1 | reddit | claude, MRR | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/NoCodeSaaS | reddit | 1 | reddit | claude | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Entrepreneur | reddit | 1 | reddit | claude, "ai agent" revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/EntrepreneurRideAlong | reddit | 1 | reddit | claude, "ai" revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/startups | reddit | 1 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/smallbusiness | reddit | 1 | reddit | claude, "ai saved" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/sweatystartup | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Business_Ideas | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/freelance | reddit | 1 | reddit | claude, "ai clients" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Upwork | reddit | 1 | reddit | claude, "ai" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/consulting | reddit | 1 | reddit | claude, "ai" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/passive_income | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/digitalnomad | reddit | 1 | reddit | claude, "ai income" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ChatGPTCoding | reddit | 1 | reddit | claude, "claude code", revenue, clients | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/vibecoding | reddit | 1 | reddit | claude, MRR, revenue, "saved me" | active | 1 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only (yield is citations found through Tavily) |
-| r/aipromptprogramming | reddit | 1 | reddit | claude, revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/AI_Agents | reddit | 1 | reddit | claude, revenue, clients | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/LLMDevs | reddit | 1 | reddit | claude, "in production", revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/AgentsOfAI | reddit | 1 | reddit | claude, revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/AiBuilders | reddit | 1 | reddit | claude, revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/PromptEngineering | reddit | 1 | reddit | claude, "saved me", workflow | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/automation | reddit | 1 | reddit | claude, "saved me", clients | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/n8n | reddit | 1 | reddit | claude, clients, revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Parenting | reddit | 1 | reddit | claude, "ai" planning, schedule | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/daddit | reddit | 1 | reddit | claude, "ai" planning | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Mommit | reddit | 1 | reddit | claude, "ai" planning | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/getdisciplined | reddit | 1 | reddit | claude, "ai" planning | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/personalfinance | reddit | 1 | reddit | claude, "ai" budget | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/budget | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/MealPrepSunday | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/travel | reddit | 1 | reddit | claude, "ai itinerary" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/HomeImprovement | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/homeschool | reddit | 1 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ProductManagement | reddit | 2 | reddit | claude, "ai" workflow, "saved me" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/dataengineering | reddit | 2 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/datascience | reddit | 2 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/analytics | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/BusinessIntelligence | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ExperiencedDevs | reddit | 2 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/productivity | reddit | 2 | reddit | claude, "ai" workflow | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ChatGPT | reddit | 2 | reddit | "make money", "saved me", planning | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ChatGPTPro | reddit | 2 | reddit | workflow, "saved me", revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/OpenAI | reddit | 2 | reddit | claude, "switched to claude" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/ArtificialInteligence | reddit | 2 | reddit | claude, "use case", revenue | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/artificial | reddit | 2 | reddit | claude, "use case" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/cursor | reddit | 2 | reddit | claude, revenue, clients | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Substack | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/content_marketing | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/copywriting | reddit | 2 | reddit | claude, ai clients | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/SEO | reddit | 2 | reddit | claude, "claude code" | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/blogging | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/selfpublish | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/Etsy | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
-| r/printondemand | reddit | 2 | reddit | claude, ai | active | 0 | W50: top.rss HTTP 404, RSS ended 2026-11-13; no API credentials, Reddit read via Tavily only |
+| r/ClaudeAI | reddit | 1 | reddit | claude, "claude code", revenue, "saved me", clients | active | 11 | |
+| r/ClaudeCode | reddit | 1 | reddit | revenue, MRR, clients, "built a", "saved me" | active | 6 | |
+| r/Anthropic | reddit | 1 | reddit | claude, "use case", revenue | active | 0 | |
+| r/claude | reddit | 1 | reddit | "use claude", revenue, "saved me" | active | 0 | |
+| r/claudexplorers | reddit | 1 | reddit | planning, family, kids, "saved me", workflow | active | 0 | |
+| r/ClaudeHomies | reddit | 1 | reddit | planning, family, kids, "saved me", workflow | active | 0 | |
+| r/indiehackers | reddit | 1 | reddit | claude, "claude code", MRR | active | 0 | |
+| r/SideProject | reddit | 1 | reddit | claude, "claude code" | active | 2 | |
+| r/SaaS | reddit | 1 | reddit | claude, "claude code" | active | 0 | |
+| r/microsaas | reddit | 1 | reddit | claude, "claude code" | active | 0 | |
+| r/VibeCodingSaaS | reddit | 1 | reddit | claude, MRR | active | 0 | |
+| r/NoCodeSaaS | reddit | 1 | reddit | claude | active | 0 | |
+| r/Entrepreneur | reddit | 1 | reddit | claude, "ai agent" revenue | active | 0 | |
+| r/EntrepreneurRideAlong | reddit | 1 | reddit | claude, "ai" revenue | active | 0 | |
+| r/startups | reddit | 1 | reddit | claude, "claude code" | active | 0 | |
+| r/smallbusiness | reddit | 1 | reddit | claude, "ai saved" | active | 0 | |
+| r/sweatystartup | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/Business_Ideas | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/freelance | reddit | 1 | reddit | claude, "ai clients" | active | 0 | |
+| r/Upwork | reddit | 1 | reddit | claude, "ai" | active | 0 | |
+| r/consulting | reddit | 1 | reddit | claude, "ai" | active | 0 | |
+| r/passive_income | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/digitalnomad | reddit | 1 | reddit | claude, "ai income" | active | 0 | |
+| r/ChatGPTCoding | reddit | 1 | reddit | claude, "claude code", revenue, clients | active | 0 | |
+| r/vibecoding | reddit | 1 | reddit | claude, MRR, revenue, "saved me" | active | 1 | |
+| r/aipromptprogramming | reddit | 1 | reddit | claude, revenue | active | 0 | |
+| r/AI_Agents | reddit | 1 | reddit | claude, revenue, clients | active | 0 | |
+| r/LLMDevs | reddit | 1 | reddit | claude, "in production", revenue | active | 0 | |
+| r/AgentsOfAI | reddit | 1 | reddit | claude, revenue | active | 0 | |
+| r/AiBuilders | reddit | 1 | reddit | claude, revenue | active | 0 | |
+| r/PromptEngineering | reddit | 1 | reddit | claude, "saved me", workflow | active | 0 | |
+| r/automation | reddit | 1 | reddit | claude, "saved me", clients | active | 0 | |
+| r/n8n | reddit | 1 | reddit | claude, clients, revenue | active | 0 | |
+| r/Parenting | reddit | 1 | reddit | claude, "ai" planning, schedule | active | 0 | |
+| r/daddit | reddit | 1 | reddit | claude, "ai" planning | active | 0 | |
+| r/Mommit | reddit | 1 | reddit | claude, "ai" planning | active | 0 | |
+| r/getdisciplined | reddit | 1 | reddit | claude, "ai" planning | active | 0 | |
+| r/personalfinance | reddit | 1 | reddit | claude, "ai" budget | active | 0 | |
+| r/budget | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/MealPrepSunday | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/travel | reddit | 1 | reddit | claude, "ai itinerary" | active | 0 | |
+| r/HomeImprovement | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/homeschool | reddit | 1 | reddit | claude, ai | active | 0 | |
+| r/ProductManagement | reddit | 2 | reddit | claude, "ai" workflow, "saved me" | active | 0 | |
+| r/dataengineering | reddit | 2 | reddit | claude, "claude code" | active | 0 | |
+| r/datascience | reddit | 2 | reddit | claude, "claude code" | active | 0 | |
+| r/analytics | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/BusinessIntelligence | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/ExperiencedDevs | reddit | 2 | reddit | claude, "claude code" | active | 0 | |
+| r/productivity | reddit | 2 | reddit | claude, "ai" workflow | active | 0 | |
+| r/ChatGPT | reddit | 2 | reddit | "make money", "saved me", planning | active | 0 | |
+| r/ChatGPTPro | reddit | 2 | reddit | workflow, "saved me", revenue | active | 0 | |
+| r/OpenAI | reddit | 2 | reddit | claude, "switched to claude" | active | 0 | |
+| r/ArtificialInteligence | reddit | 2 | reddit | claude, "use case", revenue | active | 0 | |
+| r/artificial | reddit | 2 | reddit | claude, "use case" | active | 0 | |
+| r/cursor | reddit | 2 | reddit | claude, revenue, clients | active | 0 | |
+| r/Substack | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/content_marketing | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/copywriting | reddit | 2 | reddit | claude, ai clients | active | 0 | |
+| r/SEO | reddit | 2 | reddit | claude, "claude code" | active | 0 | |
+| r/blogging | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/selfpublish | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/Etsy | reddit | 2 | reddit | claude, ai | active | 0 | |
+| r/printondemand | reddit | 2 | reddit | claude, ai | active | 0 | |
 | r/singularity | reddit | - | - | - | excluded | 0 | speculation, not use |
 | r/MakeMoneyOnline | reddit | - | - | - | excluded | 0 | low quality |
 | r/beermoney | reddit | - | - | - | excluded | 0 | low quality |

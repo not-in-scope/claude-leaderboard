@@ -54,260 +54,8 @@
  ],
  "sources_failed": [
   {
-   "source": "r/ClaudeAI",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/ClaudeCode",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Anthropic",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/claude",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/claudexplorers",
-   "error": "RSS top.rss HTTP 429 after retry; RSS feeds ended 2026-11-13; no Reddit API credentials"
-  },
-  {
-   "source": "r/ClaudeHomies",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/indiehackers",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/SideProject",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/SaaS",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/microsaas",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/VibeCodingSaaS",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/NoCodeSaaS",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Entrepreneur",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/EntrepreneurRideAlong",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/startups",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/smallbusiness",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/sweatystartup",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Business_Ideas",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/freelance",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Upwork",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/consulting",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/passive_income",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/digitalnomad",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/ChatGPTCoding",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/vibecoding",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/aipromptprogramming",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/AI_Agents",
-   "error": "RSS top.rss HTTP 429 after retry; RSS feeds ended 2026-11-13; no Reddit API credentials"
-  },
-  {
-   "source": "r/LLMDevs",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/AgentsOfAI",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/AiBuilders",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/PromptEngineering",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/automation",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/n8n",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Parenting",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/daddit",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Mommit",
-   "error": "RSS top.rss HTTP 429 after retry; RSS feeds ended 2026-11-13; no Reddit API credentials"
-  },
-  {
-   "source": "r/getdisciplined",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/personalfinance",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/budget",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/MealPrepSunday",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/travel",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/HomeImprovement",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/homeschool",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/ProductManagement",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/dataengineering",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/datascience",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/analytics",
-   "error": "RSS top.rss HTTP 429 after retry; RSS feeds ended 2026-11-13; no Reddit API credentials"
-  },
-  {
-   "source": "r/BusinessIntelligence",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/ExperiencedDevs",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/productivity",
-   "error": "RSS top.rss HTTP 429 after retry; RSS feeds ended 2026-11-13; no Reddit API credentials"
-  },
-  {
-   "source": "r/ChatGPT",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/ChatGPTPro",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/OpenAI",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/ArtificialInteligence",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/artificial",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/cursor",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/Substack",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/content_marketing",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/copywriting",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/SEO",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/blogging",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/selfpublish",
-   "error": "RSS top.rss HTTP 429 after retry; RSS feeds ended 2026-11-13; no Reddit API credentials"
-  },
-  {
-   "source": "r/Etsy",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
-  },
-  {
-   "source": "r/printondemand",
-   "error": "RSS top.rss HTTP 404 (feeds ended 2026-11-13); no Reddit API credentials"
+   "source": "Reddit RSS (ended 2026-11-13; Reddit read through Tavily)",
+   "error": "top.rss HTTP 404 on every subreddit; no Reddit API credentials"
   }
  ],
  "top5": [
@@ -609,7 +357,7 @@
      "claim": "Catalogued liked recipes from photos; meal plan via scheduled task every Saturday"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeHomies/comments/1xydtzr/so_what_did_you_do_with_claude_today_not_coding/.rss",
+     "url": "https://www.reddit.com/r/ClaudeHomies/comments/1xydtzr/",
      "source": "r/ClaudeHomies",
      "date": "2026-11-17",
      "claim": "Comment feed for the post"
@@ -656,7 +404,7 @@
      "claim": "On 57 real product surveys, 90% as close as people retaking the survey"
     },
     {
-     "url": "https://www.reddit.com/r/claudeskills/comments/1y24192/i_turned_a_market_research_paper_into_a_claude/.rss",
+     "url": "https://www.reddit.com/r/claudeskills/comments/1y24192/",
      "source": "r/claudeskills",
      "date": "2026-11-22",
      "claim": "Comment feed for the post"
@@ -798,7 +546,7 @@
      "claim": "MCP connector that explains IRS letters; read only and free, in Claude's connector directory"
     },
     {
-     "url": "https://www.reddit.com/r/BuildWithClaude/comments/1xzfb6u/i_built_an_mcp_connector_that_explains_irs/.rss",
+     "url": "https://www.reddit.com/r/BuildWithClaude/comments/1xzfb6u/",
      "source": "r/BuildWithClaude",
      "date": "2026-11-18",
      "claim": "Comment feed for the post"
@@ -846,7 +594,7 @@
      "claim": "Reads and checks invoices and receipts, identifying mistakes and potential overcharges"
     },
     {
-     "url": "https://www.reddit.com/r/n8n/comments/1xzr4sh/made_an_invoice_checker_in_n8n_where_claude_only/.rss",
+     "url": "https://www.reddit.com/r/n8n/comments/1xzr4sh/",
      "source": "r/n8n",
      "date": "2026-11-19",
      "claim": "Comment feed for the post"
@@ -893,7 +641,7 @@
      "claim": "Claude pulls sales reports, PDF statements and bank CSVs and generates QBO import files"
     },
     {
-     "url": "https://www.reddit.com/r/QuickBooks/comments/1xy73w1/how_i_am_using_ai_in_qbo_chart_of_accounts/.rss",
+     "url": "https://www.reddit.com/r/QuickBooks/comments/1xy73w1/",
      "source": "r/QuickBooks",
      "date": "2026-11-17",
      "claim": "Comment feed for the post"
@@ -940,7 +688,7 @@
      "claim": "5 PMs left; took on their work and built small SaaS tools used by the team"
     },
     {
-     "url": "https://www.reddit.com/r/ProductManagementJobs/comments/1y2n6g7/5_pms_left_my_team_i_took_on_their_work_built/.rss",
+     "url": "https://www.reddit.com/r/ProductManagementJobs/comments/1y2n6g7/",
      "source": "r/ProductManagementJobs",
      "date": "2026-11-23",
      "claim": "Comment feed for the post"
@@ -987,7 +735,7 @@
      "claim": "Runs a company-data service as one person plus a few Claude agents; 70% knowledge work, 30% client tools"
     },
     {
-     "url": "https://www.reddit.com/r/claudeskills/comments/1y03p1d/i_run_a_companydata_service_as_one_person_plus_a/.rss",
+     "url": "https://www.reddit.com/r/claudeskills/comments/1y03p1d/",
      "source": "r/claudeskills",
      "date": "2026-11-19",
      "claim": "Comment feed for the post"
@@ -1034,7 +782,7 @@
      "claim": "Two random lines got r = 0.91, p < 0.001; skill makes Claude check before reporting"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y053y7/made_two_random_lines_got_r091_p0001_built_a/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y053y7/",
      "source": "r/ClaudeAI",
      "date": "2026-11-19",
      "claim": "Comment feed for the post"
@@ -1081,7 +829,7 @@
      "claim": "A few claude -p jobs run from cron every morning and regenerate recurring tasks"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1xy177a/what_are_some_genuinely_useful_ways_youre_using/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1xy177a/",
      "source": "r/ClaudeAI",
      "date": "2026-11-17",
      "claim": "Comment feed for the post"
@@ -1222,7 +970,7 @@
      "claim": "Flagged the back edge of the lot inside a revised special flood hazard area"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeMCP/comments/1xy04ct/i_connected_claude_to_check_fema_flood_maps/.rss",
+     "url": "https://www.reddit.com/r/ClaudeMCP/comments/1xy04ct/",
      "source": "r/ClaudeMCP",
      "date": "2026-11-16",
      "claim": "Comment feed for the post"
@@ -1410,7 +1158,7 @@
      "claim": "Quoting $3.5k for a SaaS build; commenters note only $200 in revenue so far"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y2fr0x/i_lost_my_job_6_weeks_ago_now_my_side_hustle_is/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y2fr0x/",
      "source": "r/ClaudeAI",
      "date": "2026-11-22",
      "claim": "Comment feed for the post"
@@ -1598,7 +1346,7 @@
      "claim": "Claude built an app that scans eBay, pulls historic comps and calculates margins"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y07g9e/what_are_you_best_uses_of_claude_for_improving/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y07g9e/",
      "source": "r/ClaudeAI",
      "date": "2026-11-19",
      "claim": "Comment feed for the post"
@@ -1692,7 +1440,7 @@
      "claim": "Claude found crowded channels, wrong bands and old firmware slowing Wi-Fi"
     },
     {
-     "url": "https://www.reddit.com/r/ThinkingDeeplyAI/comments/1xz3k49/how_to_use_claude_to_double_your_wifi_speed/.rss",
+     "url": "https://www.reddit.com/r/ThinkingDeeplyAI/comments/1xz3k49/",
      "source": "r/ThinkingDeeplyAI",
      "date": "2026-11-18",
      "claim": "Comment feed for the post"
@@ -1786,7 +1534,7 @@
      "claim": "Built over a couple of evenings with Claude via the HA MCP server"
     },
     {
-     "url": "https://www.reddit.com/r/homeassistant/comments/1xy9clk/rivian_r2_ev_charging_dashboard_using_claude/.rss",
+     "url": "https://www.reddit.com/r/homeassistant/comments/1xy9clk/",
      "source": "r/homeassistant",
      "date": "2026-11-17",
      "claim": "Comment feed for the post"
@@ -1833,7 +1581,7 @@
      "claim": "Claude reverse engineered a Lidl kitchen appliance for Home Assistant control"
     },
     {
-     "url": "https://www.reddit.com/r/homeassistant/comments/1y2s320/i_made_claude_reverse_engineer_my_cheap_lidl/.rss",
+     "url": "https://www.reddit.com/r/homeassistant/comments/1y2s320/",
      "source": "r/homeassistant",
      "date": "2026-11-23",
      "claim": "Comment feed for the post"
@@ -1927,7 +1675,7 @@
      "claim": "Self-hosted Netflix-style app is 17 MB; daily issue fixes with Claude Code"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1xzcsdg/claude_code_is_insane_my_entire_selfhosted/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1xzcsdg/",
      "source": "r/ClaudeAI",
      "date": "2026-11-18",
      "claim": "Comment feed for the post"
@@ -2068,7 +1816,7 @@
      "claim": "Claude and I made it a product: PuffinMail, email marketing for online stores"
     },
     {
-     "url": "https://www.reddit.com/r/SideProject/comments/1y3azl9/i_kept_building_cheaper_copies_of_the_saas_my/.rss",
+     "url": "https://www.reddit.com/r/SideProject/comments/1y3azl9/",
      "source": "r/SideProject",
      "date": "2026-11-23",
      "claim": "Comment feed for the post"
@@ -2115,7 +1863,7 @@
      "claim": "Scan free, one book $9, five for $36"
     },
     {
-     "url": "https://www.reddit.com/r/microsaas/comments/1xzd3q1/launching_my_9_brand_book_tool_today_my_stack/.rss",
+     "url": "https://www.reddit.com/r/microsaas/comments/1xzd3q1/",
      "source": "r/microsaas",
      "date": "2026-11-18",
      "claim": "Comment feed for the post"
@@ -2209,7 +1957,7 @@
      "claim": "Several accounts' metrics in one place so Claude can say what is working"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y0e40w/i_built_a_selfupdating_youtube_instagram_tracker/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1y0e40w/",
      "source": "r/ClaudeAI",
      "date": "2026-11-20",
      "claim": "Comment feed for the post"
@@ -2256,7 +2004,7 @@
      "claim": "First sale on ClaudeAgents"
     },
     {
-     "url": "https://www.reddit.com/r/micro_saas/comments/1y1zrqr/i_just_got_my_first_sale_on_claudeagents_heres/.rss",
+     "url": "https://www.reddit.com/r/micro_saas/comments/1y1zrqr/",
      "source": "r/micro_saas",
      "date": "2026-11-22",
      "claim": "Comment feed for the post"
@@ -2303,7 +2051,7 @@
      "claim": "Started automating my talent agency with Claude + Notion"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeAI/comments/1xyz9to/ive_started_automating_my_talent_agency_with/.rss",
+     "url": "https://www.reddit.com/r/ClaudeAI/comments/1xyz9to/",
      "source": "r/ClaudeAI",
      "date": "2026-11-18",
      "claim": "Comment feed for the post"
@@ -2350,7 +2098,7 @@
      "claim": "We give it the previous year's tax return"
     },
     {
-     "url": "https://www.reddit.com/r/taxpros/comments/1xxyblo/canopy_vs_stanford_tax/.rss",
+     "url": "https://www.reddit.com/r/taxpros/comments/1xxyblo/",
      "source": "r/taxpros",
      "date": "2026-11-16",
      "claim": "Comment feed for the post"
@@ -2397,7 +2145,7 @@
      "claim": "Claude connects to takeoffs, sees sheets, takes area and length measurements"
     },
     {
-     "url": "https://www.reddit.com/r/estimators/comments/1y0drv8/i_built_an_app_that_lets_claude_do_takeoffs_for/.rss",
+     "url": "https://www.reddit.com/r/estimators/comments/1y0drv8/",
      "source": "r/estimators",
      "date": "2026-11-20",
      "claim": "Comment feed for the post"
@@ -2585,7 +2333,7 @@
      "claim": "Claude organized and tracked bloodwork levels and follicle sizes"
     },
     {
-     "url": "https://www.reddit.com/r/IVF/comments/1xytfgn/items_to_purchase_prior_to_starting_ivf/.rss",
+     "url": "https://www.reddit.com/r/IVF/comments/1xytfgn/",
      "source": "r/IVF",
      "date": "2026-11-18",
      "claim": "Comment feed for the post"
@@ -2679,7 +2427,7 @@
      "claim": "What kept a paid iOS + Android app safe after switching to Claude Code"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y2ntyf/i_handcoded_the_first_versions_of_my_app_then/.rss",
+     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y2ntyf/",
      "source": "r/ClaudeCode",
      "date": "2026-11-23",
      "claim": "Comment feed for the post"
@@ -2726,7 +2474,7 @@
      "claim": "Oct 5 first commit; Nov 18 a stranger paid"
     },
     {
-     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y2m0bo/claude_code_helped_me_make_my_first_internet_money/.rss",
+     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y2m0bo/",
      "source": "r/ClaudeCode",
      "date": "2026-11-23",
      "claim": "Comment feed for the post"

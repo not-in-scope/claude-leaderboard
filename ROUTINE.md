@@ -10,7 +10,7 @@ Constraints of this sandbox:
 
 - Do not spawn subagents. Web search has a budget of about 200 calls per run shared by every agent, and parallel agents exhaust it in minutes. Do all collection yourself, in sequence.
 - Plan the search budget. Direct fetches (`json`, `hn`, `rss`, `fetch` rows) cost no searches, so do all of them first. Spend at most 150 searches on the `search` rows, roughly 8 per source, and keep 20 in reserve for dating and verifying candidates.
-- A `site:reddit.com` web search returns no Reddit pages. If a Reddit RSS endpoint fails, record the failure and move on; do not spend searches on Reddit.
+- A `site:reddit.com` web search returns no Reddit pages, and Reddit's RSS and anonymous JSON endpoints are closed. Do not fetch them and do not spend searches on Reddit; the `tavily` rows are the Reddit path.
 - If direct fetches fail with DNS errors or a proxy 403 on every host, the environment's network access is set to Trusted instead of Full. Record one `sources_failed` entry per source with the error, finish with what search finds, and say so in `note`.
 
 ## 0. Setup
@@ -53,8 +53,8 @@ How to read each `how_read` type:
 
   Then call `https://oauth.reddit.com/r/<sub>/top?t=week&limit=100` and `https://oauth.reddit.com/r/<sub>/search?q=<query>&restrict_sr=1&sort=new&t=week&limit=50` with `-H "Authorization: bearer <token>"` and the same user agent. The limit is 100 requests a minute, so fetch the top listing for every subreddit and every query feed for every subreddit, about 250 requests in under five minutes. Comments for a post are at `https://oauth.reddit.com/comments/<id>?limit=50`. Never print the token or the secret in output or in any file.
 
-  Without credentials, use RSS. Reddit's RSS endpoints work from this sandbox; its anonymous JSON endpoints return 403, so use RSS only. Reddit throttles anonymous RSS to about one request per minute per IP and sends `x-ratelimit-remaining` and `x-ratelimit-reset` headers; honor them and run the fetches in one background process while you read other sources. Budget about 90 requests: fetch `https://www.reddit.com/r/<sub>/top.rss?t=week&limit=100` for every active subreddit, and fetch `https://www.reddit.com/r/<sub>/search.rss?q=<query>&restrict_sr=1&sort=new&t=week&limit=50` for each query only on the six Claude-specific subreddits (r/ClaudeAI, r/ClaudeCode, r/Anthropic, r/claude, r/claudexplorers, r/ClaudeHomies). Skip the query feeds elsewhere; the top feeds carry the reports that matter. Use `curl -sL -A "claude-leaderboard/1.0 (weekly research bot; github.com/not-in-scope/claude-leaderboard)"`. Each Atom `<entry>` carries the post title, author, date, link, and the post body as HTML in `<content>`. For promising posts, fetch the post URL with `.rss` appended to read the comments for numbers. Parse with `python3` and `xml.etree`, not with regex on the whole file. On HTTP 403 or 429, wait 5 seconds and retry once, then record the failure under `sources_failed` and move on. Never change the user agent to look like a browser.
-- `tavily` (Reddit through the Tavily search API). Reddit's RSS feeds end on 2026-11-13 and its API is approval-only, so this is the Reddit path once RSS stops. Check `printenv TAVILY_API_KEY`. When it exists, run every query in the `tavily` rows of `sources.md`:
+  Without credentials, skip every `reddit` row. Do not fetch Reddit directly: the RSS feeds ended on 2026-11-13 and return 404, and the anonymous JSON endpoints return 403. The `tavily` rows cover Reddit instead. A skipped `reddit` row is not a failure, so leave it out of `sources_failed`. Add one `sources_failed` entry with source `Reddit` only when the Tavily rows also could not run, since then the run has no Reddit coverage at all.
+- `tavily` (Reddit through the Tavily search API). Reddit's RSS feeds ended on 2026-11-13 and its API is approval-only, so this is the Reddit path. Send each query as plain keywords, because Tavily returns nothing for `OR` and parentheses. Check `printenv TAVILY_API_KEY`. When it exists, run every query in the `tavily` rows of `sources.md`:
 
   ```bash
   curl -s -X POST https://api.tavily.com/search -H "Content-Type: application/json" \
@@ -62,7 +62,7 @@ How to read each `how_read` type:
     -d '{"query": "<query>", "include_domains": ["reddit.com"], "time_range": "week", "max_results": 20, "search_depth": "basic", "include_published_date": true}'
   ```
 
-  Each `results[]` item has `url` (the Reddit post), `title`, `content` (an excerpt of the post, usually a few hundred characters), and `published_date`. Take the subreddit name from the URL path for the evidence `source`. Do not fetch the post pages; score from title and excerpt, and cap Evidence at 7 for a candidate whose only evidence is an excerpt. Budget: at most 40 searches per run (each costs one credit; the free plan gives 1,000 a month). Never print the key. When the variable is missing, skip these rows and record them under `sources_failed` with the reason "no Tavily key".
+  Each `results[]` item has `url` (the Reddit post), `title`, `content` (an excerpt of the post, usually a few hundred characters), and `published_date`. Take the subreddit name from the URL path for the evidence `source`. Do not fetch the post pages; score from title and excerpt, and cap Evidence at 7 for a candidate whose only evidence is an excerpt. Budget: at most 40 searches per run (each costs one credit; the free plan gives 1,000 a month). Never print the key. When the variable is missing, skip these rows and record one `sources_failed` entry with source `Reddit` and the reason "no Tavily key".
 - `hn`. Fetch, with the URL in double quotes so the `>` is not treated as a redirect, `"https://hn.algolia.com/api/v1/search_by_date?query=<q>&tags=story&hitsPerPage=100&numericFilters=created_at_i>EPOCH_START"` for each query, then once with `tags=ask_hn` and once with `tags=show_hn` (separate requests, since a comma in tags means AND). Open stories that look like first-hand reports.
 - `rss`. Fetch the feed URL. Read items dated in the window.
 - `fetch`. Fetch the page. Read items dated in the window.
@@ -92,7 +92,7 @@ Apply the votes:
 
 ## 3. Score
 
-Apply `rubric.md` exactly. Integer scores within each factor's maximum. One-line reason per factor. `total` is the sum. `category` is `earn`, `career`, or `home`. `dollars` is a low and high annual estimate; for `time` and `life` compute it from hours saved and the rate in `rubric.md`. `hours_per_week` is the effort to run it. Two to five evidence items, each with `url`, `source` (as named in `sources.md`, or the domain), `date`, and a short `claim` quoting the number or outcome.
+Apply `rubric.md` exactly. Integer scores within each factor's maximum. One-line reason per factor. `total` is the sum. `category` is `earn`, `career`, or `home`. `dollars` is a low and high annual estimate; for `time` and `life` compute it from hours saved and the rate in `rubric.md`. `hours_per_week` is the effort to run it. Two to five evidence items, each with `url`, `source` (as named in `sources.md`, or the domain), `date`, and a short `claim` quoting the number or outcome. Every evidence `url` is a page a person can open; never cite a feed URL ending in `.rss`.
 
 `top5` is the five highest totals. Break ties by more evidence, then more recent. If you have 15 to 49 candidates, still pick five. If you have fewer than 15, set `top5` to `[]` and explain in `note`.
 
@@ -149,7 +149,7 @@ If it exits non-zero, read the message, fix the week file, and run it again. Thr
 
 ## 6. Update sources.md
 
-For every row you read, set `last_yield` to the number of candidates whose evidence cites that source. If a source failed, put a short reason in `note`. Change nothing else in the file.
+For every row you read, set `last_yield` to the number of candidates whose evidence cites that source. If a source failed, put a short reason in `note`. For a `reddit` row skipped for lack of credentials, count the citations that came through Tavily and leave `note` empty. Change nothing else in the file.
 
 ## 7. Commit and push
 
