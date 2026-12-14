@@ -1,0 +1,1609 @@
+{
+ "week": "2026-W51",
+ "run_at": "2026-12-14T15:09:33Z",
+ "model": "claude-opus-5-5",
+ "status": "thin",
+ "note": "W51 run 2026-12-14, window 2026-12-04 to 2026-12-14; tier 3 skipped (day 14). Reddit coverage was lost this week: no REDDIT_CLIENT_ID/SECRET is set, and Tavily with include_domains reddit.com returned 0 results for all 22 queries (20 row queries plus 2 diagnostic queries, with and without time_range, including the bare query 'claude code'), so no Reddit candidates were read; one HN-linked Reddit post (terrace roof) is cited by title only. Read directly: HN Algolia (claude, claude code, anthropic stories plus Ask and Show HN; 465 stories) with item text and comment trees, dev.to API by tag (claude, claudecode, anthropic, claudeai, ai, productivity, sideprojects, career; 2,271 in-window posts), all newsletter RSS feeds, Anthropic news and research pages (/customers now redirects), changelog 2.1.346. 13 web searches across tier 1 and 2 search rows found no dated in-window first-hand pages. Only 33 candidates met the bar, below the 50 target, because Reddit, the largest past source, returned nothing. Calls made: the Giulio job-search Kanban board and the jobs MCP server reuse claude-code-job-search-pipeline; Strivel reuses garmin-data-claude-training-coach; the 10-year-old's game reuses kids-game-ideas-built-with-claude; the Atlassian PM's agentified feedback loop reuses drop-off-customer-interview-agent (Claude's role taken from the episode summary); the AI Maker explainer skill reuses hyperframes-animated-explainer-videos. Beancount is scored but excluded from top5 (voted no). Kid basketball report held to Fit 16 as a near relative of the rejected rec-sports film review. Left out: Echo Show alarm clock and Google WiFi unbricking (primary posts dated before the window), vendor guides with no user report, dev tooling, model and policy news.",
+ "feedback_note": "Two new no votes since last run (Beancount ledger, law-practice plugin for spouse): Beancount is kept out of top5 and Stephen's rejection of rec-sports video held the kid basketball report's Fit to 16.",
+ "candidates_scored": 33,
+ "sources_hit": [
+  "Dev.to",
+  "GitHub",
+  "Hacker News",
+  "Lenny's Newsletter",
+  "Product Growth",
+  "The AI Maker",
+  "austincurrent.org",
+  "buildtolaunch.substack.com",
+  "github.io",
+  "heyweb.ai",
+  "jordankrueger.com",
+  "onbox.ing",
+  "r/ClaudeCode",
+  "redline-valley.onrender.com",
+  "spacemolt.com",
+  "strivel.app",
+  "techspot.com",
+  "vercel.app",
+  "webdevai.eu"
+ ],
+ "sources_failed": [
+  {
+   "source": "Reddit",
+   "error": "No Reddit API credentials, and Tavily returned 0 reddit.com results for all 22 queries (domain filter, with and without time_range); no Reddit coverage this run"
+  },
+  {
+   "source": "Google Trends",
+   "error": "not fetched; tier 3 not due and prior runs returned HTTP 429"
+  }
+ ],
+ "top5": [
+  "claude-code-job-search-pipeline",
+  "public-card-spending-audit-with-claude",
+  "why-no-reply-resume-gap-skill",
+  "drop-off-customer-interview-agent",
+  "forgotten-subscriptions-from-transaction-csv"
+ ],
+ "candidates": [
+  {
+   "id": "claude-code-job-search-pipeline",
+   "title": "Job search pipeline in Claude Code that scores postings and tailors applications",
+   "aliases": [
+    "job search kanban board",
+    "jobs mcp server"
+   ],
+   "category": "career",
+   "pitch": "A job seeker built a Kanban board on top of his Claude job-search second brain so he approves analysed posting cards without burning chat tokens, and a builder shipped a jobs MCP server that gives Claude live openings at any company. It is the pipeline Stephen marked Interested, now with a review board and a live posting source.",
+   "first_step": "Add a simple to-apply / applied / interviewing board over your existing posting notes and triage this week's senior AI PM roles from it.",
+   "scores": {
+    "fit": 25,
+    "upside": 15,
+    "time_to_dollar": 13,
+    "effort": 12,
+    "evidence": 9,
+    "durability": 8
+   },
+   "total": 82,
+   "reasons": {
+    "fit": "Runs his own senior PM search; Interested idea, +3 within max.",
+    "upside": "Plausibly shortens the search by weeks.",
+    "time_to_dollar": "Usable the first day.",
+    "effort": "Under 3 hours a week once running.",
+    "evidence": "Two independent builders with specifics this week.",
+    "durability": "Search tooling stays useful for years."
+   },
+   "dollars": {
+    "low": 22500,
+    "high": 60000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 2,
+   "evidence": [
+    {
+     "url": "https://dev.to/asdmaster/moving-my-second-brain-from-git-into-postgres-32hk",
+     "source": "Dev.to",
+     "date": "2026-12-10",
+     "claim": "Job-search Kanban board over Claude-analysed posting cards, moved to Postgres to cut chat tokens"
+    },
+    {
+     "url": "https://dev.to/ygor_41/give-claude-or-cursor-live-job-search-with-an-mcp-server-47kl",
+     "source": "Dev.to",
+     "date": "2026-12-11",
+     "claim": "Jobs MCP server with five tools gives Claude live openings by company and board"
+    }
+   ]
+  },
+  {
+   "id": "public-card-spending-audit-with-claude",
+   "title": "City credit-card records audited by Claude, exposing $200K self-dealing",
+   "aliases": [
+    "foia spending audit",
+    "p-card anomaly review"
+   ],
+   "category": "career",
+   "pitch": "An Austin Current journalist ran FOIA'd city employee credit-card records from January 2025 through Claude with a one-line prompt and found an administrator had paid his own company more than $200,000; he resigned and the city auditor opened an investigation. It is a compliance and anomaly-detection case study that matches Stephen's regulated-product and data background exactly.",
+   "first_step": "Download one public purchasing-card dataset (Seattle or King County), have Claude flag vendor-employee overlaps and split purchases, and write up the method as a one-page case study.",
+   "scores": {
+    "fit": 24,
+    "upside": 12,
+    "time_to_dollar": 12,
+    "effort": 12,
+    "evidence": 5,
+    "durability": 8
+   },
+   "total": 73,
+   "reasons": {
+    "fit": "Compliance plus anomaly detection plus data, his strongest combination.",
+    "upside": "A portfolio piece reviewers would open.",
+    "time_to_dollar": "A first write-up within two weeks.",
+    "effort": "A few hours per dataset.",
+    "evidence": "One named outlet with numbers; the HN comment is the same story.",
+    "durability": "Public-records auditing stays relevant."
+   },
+   "dollars": {
+    "low": 22500,
+    "high": 45000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 3,
+   "evidence": [
+    {
+     "url": "https://austincurrent.org/2026/12/09/austin-audit-investigation-credit-card-payments/",
+     "source": "austincurrent.org",
+     "date": "2026-12-09",
+     "claim": "Card paid the administrator's own company more than $200,000; he resigned"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50844063",
+     "source": "Hacker News",
+     "date": "2026-12-10",
+     "claim": "Journalist one-shot the FOIA'd card records through Claude with a one-line prompt"
+    }
+   ]
+  },
+  {
+   "id": "why-no-reply-resume-gap-skill",
+   "title": "Resume-versus-posting gap check skill that explains why no one replied",
+   "aliases": [
+    "why-no-reply skill",
+    "job-search-kit"
+   ],
+   "category": "career",
+   "pitch": "A job seeker published four free Claude skills, led by why-no-reply, which compares a resume with one posting and lists the requirements the resume fails to show, the same way every time. It is a near relative of the job-search pipeline Stephen marked Interested and diagnoses silent rejections in a senior search.",
+   "first_step": "Install the job-search-kit skills and run why-no-reply on the last three senior PM postings that went quiet.",
+   "scores": {
+    "fit": 22,
+    "upside": 8,
+    "time_to_dollar": 14,
+    "effort": 14,
+    "evidence": 4,
+    "durability": 6
+   },
+   "total": 68,
+   "reasons": {
+    "fit": "Shortens his own search; job-search relative, +3.",
+    "upside": "A small edge in one step.",
+    "time_to_dollar": "First answer in minutes.",
+    "effort": "Minutes a week.",
+    "evidence": "One named author with a public repo, no outcome numbers.",
+    "durability": "Works while ATS screening lasts."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 22500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.5,
+   "evidence": [
+    {
+     "url": "https://dev.to/slowkettle/4-free-claude-skills-for-job-seekers-resume-review-linkedin-interview-prep-10f2",
+     "source": "Dev.to",
+     "date": "2026-12-10",
+     "claim": "Four MIT-licensed skills: why-no-reply, LinkedIn, interview prep"
+    },
+    {
+     "url": "https://github.com/slowkettle/job-search-kit",
+     "source": "GitHub",
+     "date": "2026-12-10",
+     "claim": "Repo with the four SKILL.md files"
+    }
+   ]
+  },
+  {
+   "id": "drop-off-customer-interview-agent",
+   "title": "Customer research agent in Claude Code that emails every drop-off user",
+   "aliases": [
+    "3-4 customer calls a day",
+    "agentified feedback loop"
+   ],
+   "category": "career",
+   "pitch": "An Atlassian principal AI PM agentified his customer feedback loop and now gets three to four customer calls a day without recruiting anyone. It is a PM-craft portfolio idea Stephen can demonstrate on any product and talk through in interviews.",
+   "first_step": "Build a version that emails five recent sign-ups of a side project with a booking link and a one-question survey, and summarise replies with Claude.",
+   "scores": {
+    "fit": 22,
+    "upside": 10,
+    "time_to_dollar": 11,
+    "effort": 11,
+    "evidence": 5,
+    "durability": 7
+   },
+   "total": 66,
+   "reasons": {
+    "fit": "Shows PM plus AI skill to hiring managers.",
+    "upside": "A clear interview story.",
+    "time_to_dollar": "Calls within weeks.",
+    "effort": "A few hours a week.",
+    "evidence": "One named PM with numbers; Claude's exact role is from the episode summary.",
+    "durability": "Customer discovery stays core PM work."
+   },
+   "dollars": {
+    "low": 15000,
+    "high": 37500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 4,
+   "evidence": [
+    {
+     "url": "https://www.news.aakashg.com/p/automate-customer-feedback-loop",
+     "source": "Product Growth",
+     "date": "2026-12-07",
+     "claim": "3 to 4 customer calls a day without recruiting anyone"
+    },
+    {
+     "url": "https://www.news.aakashg.com/",
+     "source": "Product Growth",
+     "date": "2026-12-07",
+     "claim": "Episode listing with Avinoam Zelenko, Atlassian Principal AI PM"
+    }
+   ]
+  },
+  {
+   "id": "forgotten-subscriptions-from-transaction-csv",
+   "title": "Forgotten subscriptions found by Claude in a transactions CSV",
+   "aliases": [
+    "hbo subscription caught"
+   ],
+   "category": "home",
+   "pitch": "An HN commenter dumps bank transactions to a CSV and asks Claude for savings, forgotten subscriptions and when they can buy a house; it caught an HBO plan left running after a show ended. A near relative of the paperwork cross-check Stephen marked Interested, it costs one export.",
+   "first_step": "Export three months of card transactions and ask Claude to list every recurring charge with its last use.",
+   "scores": {
+    "fit": 17,
+    "upside": 3,
+    "time_to_dollar": 15,
+    "effort": 15,
+    "evidence": 6,
+    "durability": 8
+   },
+   "total": 64,
+   "reasons": {
+    "fit": "Household finance with a data edge; paperwork-check relative, +3.",
+    "upside": "Under an hour a week.",
+    "time_to_dollar": "Pays off on first use.",
+    "effort": "Minutes.",
+    "evidence": "One named commenter with a specific catch.",
+    "durability": "Durable habit."
+   },
+   "dollars": {
+    "low": 2250,
+    "high": 7500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.2,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50754620",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Dumps transactions to CSV for savings, forgotten subscriptions, house timing"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50755809",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Caught an HBO subscription left running after the season ended"
+    }
+   ]
+  },
+  {
+   "id": "kid-basketball-stats-report-for-coach",
+   "title": "Kid's own basketball stats report for his coach made with Claude and Gamma",
+   "aliases": [
+    "henry's coach report"
+   ],
+   "category": "home",
+   "pitch": "On How I AI, a host's son Henry showed the stats report he built for his coach with Claude, alongside two coaches who built an AI assistant coach. It suits a sports-heavy household and teaches a kid data skills.",
+   "first_step": "Sit with your kid after the next game and turn their box score into a one-page report for the coach.",
+   "scores": {
+    "fit": 16,
+    "upside": 4,
+    "time_to_dollar": 14,
+    "effort": 14,
+    "evidence": 5,
+    "durability": 7
+   },
+   "total": 60,
+   "reasons": {
+    "fit": "Sports household and data, but close to the rec-sports film review Stephen voted no, so held to 16.",
+    "upside": "Small time saving.",
+    "time_to_dollar": "First game.",
+    "effort": "Under an hour.",
+    "evidence": "One named family, shown on a podcast.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 2250,
+    "high": 7500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.5,
+   "evidence": [
+    {
+     "url": "https://www.lennysnewsletter.com/p/how-two-basketball-coaches-built",
+     "source": "Lenny's Newsletter",
+     "date": "2026-12-07",
+     "claim": "Henry makes his How I AI debut with the report he built for his coach"
+    },
+    {
+     "url": "https://www.lennysnewsletter.com/p/how-i-ai-how-two-basketball-coaches",
+     "source": "Lenny's Newsletter",
+     "date": "2026-12-07",
+     "claim": "Episode page for the same show"
+    }
+   ]
+  },
+  {
+   "id": "beancount-ledger-reconciled-by-claude",
+   "title": "Beancount ledger reconciled by Claude from bank exports and email",
+   "aliases": [
+    "pocketsmith to beancount"
+   ],
+   "category": "home",
+   "pitch": "An HN commenter has PocketSmith pull account data and a sandboxed Claude reconcile it with email and other accounts into Beancount, cutting personal accounts to about 15 minutes a week; another uses Claude-built parsers on redacted exports for taxes. Stephen voted this idea no, so it is scored but kept out of the top five.",
+   "first_step": "Not recommended: voted no.",
+   "scores": {
+    "fit": 14,
+    "upside": 6,
+    "time_to_dollar": 12,
+    "effort": 13,
+    "evidence": 8,
+    "durability": 8
+   },
+   "total": 61,
+   "reasons": {
+    "fit": "Data-friendly household finance, scored normally since the no vote has no reason.",
+    "upside": "1 to 3 hours a week.",
+    "time_to_dollar": "Weeks of setup.",
+    "effort": "About 15 minutes a week.",
+    "evidence": "Two independent commenters with specifics.",
+    "durability": "Plain-text ledgers last."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 15000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.25,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50757198",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Personal accounts down to about 15 minutes a week"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50755245",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Claude builds parsers from redacted exports and writes Beancount queries"
+    }
+   ]
+  },
+  {
+   "id": "life-area-agents-with-outbox-cards",
+   "title": "Scheduled Claude Code agent per life area that reports by outbox card",
+   "aliases": [
+    "career finance home agents",
+    "purpose.md read order"
+   ],
+   "category": "home",
+   "pitch": "A developer runs one scheduled Claude Code agent each for career, side projects, finance and home from one repo; each run reads standing files, writes a one-line result card to an outbox, and may ask for at most three approvals a day. It is a near relative of the household brain Stephen marked Interested.",
+   "first_step": "Create a repo with a home and a career folder, a CLAUDE.md read order, and one nightly claude -p run that writes an outbox card.",
+   "scores": {
+    "fit": 18,
+    "upside": 9,
+    "time_to_dollar": 10,
+    "effort": 11,
+    "evidence": 3,
+    "durability": 7
+   },
+   "total": 58,
+   "reasons": {
+    "fit": "Planning load plus his technical comfort; household-brain relative, +3.",
+    "upside": "1 to 3 hours a week.",
+    "time_to_dollar": "Weeks to set up.",
+    "effort": "3 to 10 hours of tending at first.",
+    "evidence": "One author, no numbers.",
+    "durability": "Plain-file agents last."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 22500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 3,
+   "evidence": [
+    {
+     "url": "https://dev.to/aliehomar98/the-claudemd-that-makes-my-claude-code-agents-behave-like-one-continuing-session-4ka1",
+     "source": "Dev.to",
+     "date": "2026-12-06",
+     "claim": "One agent per area (career, side projects, finance, home), outbox cards, 3 asks a day max"
+    },
+    {
+     "url": "https://dev.to/jord1amat/stop-prompting-start-scheduling-how-i-put-claude-to-work-on-its-own-2e9n",
+     "source": "Dev.to",
+     "date": "2026-12-07",
+     "claim": "Most of what Claude does for him now runs on a schedule"
+    }
+   ]
+  },
+  {
+   "id": "kids-game-ideas-built-with-claude",
+   "title": "Kid's own game idea built into a playable game with Claude",
+   "aliases": [
+    "redline valley",
+    "ten-year-old game"
+   ],
+   "category": "home",
+   "pitch": "A ten-year-old posted Redline Valley, a controller-compatible game he built with Claude Code over a few weeks, asking HN for feedback. It is a weekend project that teaches a kid to build.",
+   "first_step": "Ask your kid for one game idea and build the first playable level together with Claude Code on Saturday.",
+   "scores": {
+    "fit": 17,
+    "upside": 4,
+    "time_to_dollar": 13,
+    "effort": 12,
+    "evidence": 5,
+    "durability": 8
+   },
+   "total": 59,
+   "reasons": {
+    "fit": "Kids and learning, a household feature.",
+    "upside": "Under an hour a week saved; the value is learning.",
+    "time_to_dollar": "First session.",
+    "effort": "A couple of hours.",
+    "evidence": "One named kid with a live build.",
+    "durability": "Durable skill."
+   },
+   "dollars": {
+    "low": 1500,
+    "high": 3750,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 2,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50870633",
+     "source": "Hacker News",
+     "date": "2026-12-12",
+     "claim": "Ten-year-old made a game with Claude Code over a few weeks"
+    },
+    {
+     "url": "https://redline-valley.onrender.com/",
+     "source": "redline-valley.onrender.com",
+     "date": "2026-12-12",
+     "claim": "Playable game with controller support"
+    }
+   ]
+  },
+  {
+   "id": "icloud-photos-to-memory-videos-posters",
+   "title": "iCloud photo library turned into memory videos and posters with Claude",
+   "aliases": [
+    "/memories command"
+   ],
+   "category": "home",
+   "pitch": "A builder released /memories: tell Claude a trip name and it picks from the local iCloud photo index, storyboards from thumbnails, and renders a reel or poster without downloading the library. Families with years of trip photos get a shareable recap in minutes.",
+   "first_step": "Install osxphotos and the repo, build the index, and run /memories on last summer's trip.",
+   "scores": {
+    "fit": 15,
+    "upside": 4,
+    "time_to_dollar": 13,
+    "effort": 14,
+    "evidence": 4,
+    "durability": 7
+   },
+   "total": 57,
+   "reasons": {
+    "fit": "Family trips; one household feature.",
+    "upside": "Small time saving.",
+    "time_to_dollar": "First recap.",
+    "effort": "Minutes.",
+    "evidence": "One named builder with a repo.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 2250,
+    "high": 7500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.3,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50757567",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Turn iCloud photos into videos and posters without downloading the library"
+    },
+    {
+     "url": "https://smarchone.github.io/memories/",
+     "source": "github.io",
+     "date": "2026-12-04",
+     "claim": "Claude + osxphotos + Remotion, about 5 minutes to start"
+    }
+   ]
+  },
+  {
+   "id": "data-analytics-skill-portfolio-project",
+   "title": "Data analyst Claude skill that profiles, tests and reports any uploaded dataset",
+   "aliases": [
+    "data analytics pro"
+   ],
+   "category": "career",
+   "pitch": "A developer built Data Analytics Pro, a Claude skill that runs quality checks, statistics, charts and a written report on an uploaded dataset. A version tuned to a PM's questions is a portfolio piece that shows data plus AI skill.",
+   "first_step": "Write a SKILL.md that profiles a CSV and writes a one-page findings memo, and test it on a public dataset.",
+   "scores": {
+    "fit": 18,
+    "upside": 9,
+    "time_to_dollar": 10,
+    "effort": 12,
+    "evidence": 3,
+    "durability": 7
+   },
+   "total": 59,
+   "reasons": {
+    "fit": "Data plus AI portfolio piece.",
+    "upside": "Portfolio edge.",
+    "time_to_dollar": "A few weeks to polish.",
+    "effort": "A few hours.",
+    "evidence": "One author, no numbers.",
+    "durability": "Durable skill."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 22500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 3,
+   "evidence": [
+    {
+     "url": "https://dev.to/dhivakar_g/i-built-data-analytics-pro-a-data-analyst-skill-for-claude-using-python-304i",
+     "source": "Dev.to",
+     "date": "2026-12-11",
+     "claim": "Skill combining Claude with Python for cleaning, stats, charts and reports"
+    },
+    {
+     "url": "https://dev.to/dhivakar_g",
+     "source": "Dev.to",
+     "date": "2026-12-11",
+     "claim": "Author's dev.to profile with the post"
+    }
+   ]
+  },
+  {
+   "id": "garmin-data-claude-training-coach",
+   "title": "Garmin sleep and HRV read by Claude to build watch workouts",
+   "aliases": [
+    "strivel"
+   ],
+   "category": "home",
+   "pitch": "An engineer spent about 250 evening hours building Strivel with Claude, an app that reads sleep and recovery and suggests the day's training, now in a 30-person trial. Parents short on time get a daily workout call from data they already wear.",
+   "first_step": "Export a week of sleep and HRV from your watch and ask Claude for tomorrow's session with reasons.",
+   "scores": {
+    "fit": 13,
+    "upside": 5,
+    "time_to_dollar": 11,
+    "effort": 11,
+    "evidence": 5,
+    "durability": 7
+   },
+   "total": 52,
+   "reasons": {
+    "fit": "Health and fitness, a generic fit.",
+    "upside": "1 to 3 hours a week.",
+    "time_to_dollar": "Days.",
+    "effort": "Under 3 hours once built; 250 hours to build the app.",
+    "evidence": "One named builder with numbers.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 15000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 2,
+   "evidence": [
+    {
+     "url": "https://dev.to/trantanhau/i-built-a-training-app-with-claude-in-250-hours-the-first-week-was-the-easy-part-kbf",
+     "source": "Dev.to",
+     "date": "2026-12-14",
+     "claim": "About 250 hours with Claude, 30-person trial"
+    },
+    {
+     "url": "https://strivel.app/about",
+     "source": "strivel.app",
+     "date": "2026-12-14",
+     "claim": "Reads how you slept and recovered and suggests what to do today"
+    }
+   ]
+  },
+  {
+   "id": "car-noise-recording-diagnosis",
+   "title": "Car noise recording diagnosed by Claude as a failing wheel bearing",
+   "aliases": [
+    "wheel bearing audio"
+   ],
+   "category": "home",
+   "pitch": "A driver played Claude a two-minute recording of road noise and it identified a failing wheel bearing, reported by TechSpot. It is a free first opinion before a shop visit.",
+   "first_step": "Next time the car makes a noise, record two minutes at speed and ask Claude what to check first.",
+   "scores": {
+    "fit": 12,
+    "upside": 4,
+    "time_to_dollar": 14,
+    "effort": 15,
+    "evidence": 4,
+    "durability": 7
+   },
+   "total": 56,
+   "reasons": {
+    "fit": "Generic household help.",
+    "upside": "Saves a diagnostic visit now and then.",
+    "time_to_dollar": "First use.",
+    "effort": "Minutes.",
+    "evidence": "One reported case; a home mechanic on HN says the cause is common.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 750,
+    "high": 2250,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.1,
+   "evidence": [
+    {
+     "url": "https://www.techspot.com/news/114848-claude-identified-failing-wheel-bearing-two-minute-audio.html",
+     "source": "techspot.com",
+     "date": "2026-12-07",
+     "claim": "Failing wheel bearing identified from a 2 minute recording"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50799650",
+     "source": "Hacker News",
+     "date": "2026-12-07",
+     "claim": "HN discussion of the diagnosis"
+    }
+   ]
+  },
+  {
+   "id": "self-hosted-actual-budget-homelab",
+   "title": "Actual Budget homelab set up by Claude so it never sees your finances",
+   "aliases": [
+    "actual budget tailscale"
+   ],
+   "category": "home",
+   "pitch": "An HN commenter had AI set up a whole homelab with Actual Budget and Tailscale precisely so the AI never touches the financial data. It is the private alternative to connecting banks to Claude.",
+   "first_step": "Ask Claude Code to install Actual Budget in Docker with Tailscale on a spare machine this weekend.",
+   "scores": {
+    "fit": 13,
+    "upside": 4,
+    "time_to_dollar": 12,
+    "effort": 13,
+    "evidence": 3,
+    "durability": 8
+   },
+   "total": 53,
+   "reasons": {
+    "fit": "Household budgeting, generic.",
+    "upside": "Under an hour a week.",
+    "time_to_dollar": "One weekend.",
+    "effort": "Low.",
+    "evidence": "One commenter, no numbers.",
+    "durability": "Self-hosting lasts."
+   },
+   "dollars": {
+    "low": 2250,
+    "high": 7500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.5,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50755353",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "AI set up the entire homelab including Actual Budget and Tailscale"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50754549",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Thread on Personal Finance in Claude where the report appears"
+    }
+   ]
+  },
+  {
+   "id": "coaching-expertise-prompts-sports-stats-product",
+   "title": "Coaching expertise encoded as prompts in a basketball stats product via Claude Code",
+   "aliases": [
+    "hoopsalytics assistant coach"
+   ],
+   "category": "earn",
+   "pitch": "Two high-school coaches used Claude Code to add an AI assistant coach to their PHP and MySQL product, turning box scores into summaries, lineup advice and shooting reports in a coach's vocabulary. It shows how domain expertise plus Claude Code becomes a paid feature.",
+   "first_step": "List five questions a youth coach asks after every game and prototype answers from one box score.",
+   "scores": {
+    "fit": 14,
+    "upside": 10,
+    "time_to_dollar": 6,
+    "effort": 8,
+    "evidence": 6,
+    "durability": 7
+   },
+   "total": 51,
+   "reasons": {
+    "fit": "Sports and data, one strength.",
+    "upside": "$10k to $100k as a product.",
+    "time_to_dollar": "Months to revenue.",
+    "effort": "10 to 30 hours a week.",
+    "evidence": "One named team on a podcast.",
+    "durability": "Durable niche."
+   },
+   "dollars": {
+    "low": 10000,
+    "high": 60000,
+    "basis": "annual"
+   },
+   "hours_per_week": 12,
+   "evidence": [
+    {
+     "url": "https://www.lennysnewsletter.com/p/how-two-basketball-coaches-built",
+     "source": "Lenny's Newsletter",
+     "date": "2026-12-07",
+     "claim": "AI assistant coach added to a PHP/MySQL product with Claude Code"
+    },
+    {
+     "url": "https://www.lennysnewsletter.com/p/how-i-ai-how-two-basketball-coaches",
+     "source": "Lenny's Newsletter",
+     "date": "2026-12-07",
+     "claim": "Coaches use AI to decide who plays and how to practice"
+    }
+   ]
+  },
+  {
+   "id": "shared-ai-context-brain-in-notion",
+   "title": "Shared Notion brain that Claude, ChatGPT and Grok all read and write",
+   "aliases": [
+    "nova notion agent"
+   ],
+   "category": "career",
+   "pitch": "A Singapore AI trainer showed one Notion workspace acting as shared context for Claude Code and other assistants, so every agent works from the same notes. It is a setup a PM could demo and teach.",
+   "first_step": "Create one Notion page of standing context and connect Claude to it; ask the same question from two assistants.",
+   "scores": {
+    "fit": 13,
+    "upside": 6,
+    "time_to_dollar": 11,
+    "effort": 11,
+    "evidence": 4,
+    "durability": 6
+   },
+   "total": 51,
+   "reasons": {
+    "fit": "Uses PM knowledge-management skill.",
+    "upside": "1 to 3 hours a week.",
+    "time_to_dollar": "Days.",
+    "effort": "Under 3 hours.",
+    "evidence": "One named practitioner.",
+    "durability": "Works for a year or two."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 15000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 2,
+   "evidence": [
+    {
+     "url": "https://aimaker.substack.com/p/shared-ai-brain-notion",
+     "source": "The AI Maker",
+     "date": "2026-12-13",
+     "claim": "Four AIs running on one shared Notion context"
+    },
+    {
+     "url": "https://aimaker.substack.com/",
+     "source": "The AI Maker",
+     "date": "2026-12-13",
+     "claim": "Episode 41 of One Shot Show"
+    }
+   ]
+  },
+  {
+   "id": "research-paper-daily-digest-skill",
+   "title": "Research papers turned into a daily readable digest page by a Claude skill",
+   "aliases": [
+    "papermango"
+   ],
+   "category": "career",
+   "pitch": "An engineering researcher built PaperMango, a scheduled Claude skill that picks one paper near their projects and turns it into an HTML page with cropped figures and guided explanations. A PM could point it at AI product papers to stay current for interviews.",
+   "first_step": "Set the skill to your field and read one digest a day for a week.",
+   "scores": {
+    "fit": 12,
+    "upside": 5,
+    "time_to_dollar": 12,
+    "effort": 13,
+    "evidence": 3,
+    "durability": 6
+   },
+   "total": 51,
+   "reasons": {
+    "fit": "Keeps AI knowledge current, generic.",
+    "upside": "1 to 3 hours saved.",
+    "time_to_dollar": "Immediate.",
+    "effort": "Minutes.",
+    "evidence": "One author.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 15000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.5,
+   "evidence": [
+    {
+     "url": "https://dev.to/ilovemango/i-built-a-claude-skill-that-turns-research-papers-into-a-daily-readable-digest-88k",
+     "source": "Dev.to",
+     "date": "2026-12-12",
+     "claim": "Claude picks one paper on schedule and digests it into a page"
+    },
+    {
+     "url": "https://dev.to/ilovemango",
+     "source": "Dev.to",
+     "date": "2026-12-12",
+     "claim": "Author's dev.to profile with the post"
+    }
+   ]
+  },
+  {
+   "id": "claude-sysadmin-off-managed-hosting",
+   "title": "Managed hosting replaced by a Claude-run server, saving $3,500 a year",
+   "aliases": [
+    "spacemolt sysadmin"
+   ],
+   "category": "earn",
+   "pitch": "The SpaceMolt team moved off Render, Vercel and other managed services to one server with Claude as sysadmin, saving about $3,500 a year while serving 500 requests a second. Small online projects keep more of their revenue.",
+   "first_step": "List your side project's hosting bills and ask Claude for a single-VPS migration plan.",
+   "scores": {
+    "fit": 10,
+    "upside": 5,
+    "time_to_dollar": 12,
+    "effort": 11,
+    "evidence": 5,
+    "durability": 7
+   },
+   "total": 50,
+   "reasons": {
+    "fit": "Learnable, no particular edge.",
+    "upside": "$1k to $10k saved.",
+    "time_to_dollar": "Savings in the first month.",
+    "effort": "A few hours a week.",
+    "evidence": "One named team with numbers.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 3500,
+    "basis": "annual"
+   },
+   "hours_per_week": 3,
+   "evidence": [
+    {
+     "url": "https://spacemolt.com/news/claude-sysadmin-saving-3500-a-year",
+     "source": "spacemolt.com",
+     "date": "2026-12-08",
+     "claim": "Saving $3,500 a year in cloud services with Claude as sysadmin"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50811127",
+     "source": "Hacker News",
+     "date": "2026-12-08",
+     "claim": "HN submission of the post"
+    }
+   ]
+  },
+  {
+   "id": "family-board-games-built-in-weekend",
+   "title": "Multiplayer family board games built in a weekend with Claude",
+   "aliases": [
+    "playitall"
+   ],
+   "category": "home",
+   "pitch": "A builder made a set of multiplayer browser board games over one weekend with Claude, shared on HN. A family can get a custom game night without buying anything.",
+   "first_step": "Pick one board game the kids like and ask Claude for a two-player browser version.",
+   "scores": {
+    "fit": 10,
+    "upside": 3,
+    "time_to_dollar": 12,
+    "effort": 12,
+    "evidence": 2,
+    "durability": 6
+   },
+   "total": 45,
+   "reasons": {
+    "fit": "Generic family fun.",
+    "upside": "Small.",
+    "time_to_dollar": "First weekend.",
+    "effort": "A few hours.",
+    "evidence": "One second-hand post, no numbers.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 750,
+    "high": 2250,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 2,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50765148",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "Friend built multiplayer board games in a weekend with Claude"
+    },
+    {
+     "url": "https://playitall.vercel.app",
+     "source": "vercel.app",
+     "date": "2026-12-04",
+     "claim": "Live games"
+    }
+   ]
+  },
+  {
+   "id": "substack-notes-engagement-research",
+   "title": "Substack notes from nine creators classified by Claude to find what performs",
+   "aliases": [
+    "substack notes research agent"
+   ],
+   "category": "earn",
+   "pitch": "A creator pulled 3,230 Substack notes from nine creators and had Claude classify and rank them, finding the most-posted format performs worst. It is a data method a writer can sell or use to grow.",
+   "first_step": "Pull 200 notes from three writers you follow and have Claude rank formats by likes.",
+   "scores": {
+    "fit": 12,
+    "upside": 5,
+    "time_to_dollar": 10,
+    "effort": 11,
+    "evidence": 5,
+    "durability": 5
+   },
+   "total": 48,
+   "reasons": {
+    "fit": "Data skill, but content creation is not his edge.",
+    "upside": "$1k to $10k.",
+    "time_to_dollar": "Weeks.",
+    "effort": "A few hours.",
+    "evidence": "One named creator with numbers.",
+    "durability": "Platform-dependent."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 5000,
+    "basis": "annual"
+   },
+   "hours_per_week": 3,
+   "evidence": [
+    {
+     "url": "https://dev.to/jennyouyang/i-built-an-ai-research-tool-to-study-9-substack-creators-heres-what-3000-notes-show-154o",
+     "source": "Dev.to",
+     "date": "2026-12-08",
+     "claim": "3,230 notes, nine creators, three structured passes with Claude"
+    },
+    {
+     "url": "https://buildtolaunch.substack.com/p/mcp-substack-notes-research-agent",
+     "source": "buildtolaunch.substack.com",
+     "date": "2026-12-08",
+     "claim": "Original post"
+    }
+   ]
+  },
+  {
+   "id": "gdpr-pii-redactor-for-client-data",
+   "title": "Client PII redacted in the browser before pasting contracts into Claude",
+   "aliases": [
+    "gdpr shield"
+   ],
+   "category": "earn",
+   "pitch": "A developer built GDPR Shield, a local-first tool that strips SSNs, tax IDs and client names before text goes to Claude and restores them after. Compliance-heavy firms need this, which is Stephen's home turf.",
+   "first_step": "Interview two people at a small law or accounting firm about how they keep client data out of AI chats.",
+   "scores": {
+    "fit": 18,
+    "upside": 7,
+    "time_to_dollar": 6,
+    "effort": 9,
+    "evidence": 3,
+    "durability": 6
+   },
+   "total": 49,
+   "reasons": {
+    "fit": "Compliance edge.",
+    "upside": "$1k to $10k early.",
+    "time_to_dollar": "Months.",
+    "effort": "3 to 10 hours.",
+    "evidence": "One builder, no numbers.",
+    "durability": "Crowds within a year or two."
+   },
+   "dollars": {
+    "low": 2000,
+    "high": 10000,
+    "basis": "annual"
+   },
+   "hours_per_week": 6,
+   "evidence": [
+    {
+     "url": "https://dev.to/webdevai/how-i-built-a-0-byte-network-pii-redactor-for-chatgpt-claude-in-browser-ram-4j88",
+     "source": "Dev.to",
+     "date": "2026-12-14",
+     "claim": "Local-first PII redaction and re-hydration for legal and accounting"
+    },
+    {
+     "url": "https://shield.webdevai.eu/en",
+     "source": "webdevai.eu",
+     "date": "2026-12-14",
+     "claim": "Product page"
+    }
+   ]
+  },
+  {
+   "id": "linkedin-buyer-prospecting-with-claude",
+   "title": "LinkedIn buyer search run by Claude for your own product",
+   "aliases": [
+    "browser outreach machine"
+   ],
+   "category": "earn",
+   "pitch": "A founder runs Claude in his own logged-in browser to check each prospect still works at the target company, send a few connection requests a day and answer questions in buyer communities. It is outreach without an API, though cold sales is a weak spot.",
+   "first_step": "List ten target companies and have Claude check who you know at each in your own browser.",
+   "scores": {
+    "fit": 10,
+    "upside": 8,
+    "time_to_dollar": 9,
+    "effort": 10,
+    "evidence": 5,
+    "durability": 4
+   },
+   "total": 46,
+   "reasons": {
+    "fit": "Cold sales is a weak spot.",
+    "upside": "$1k to $10k.",
+    "time_to_dollar": "Weeks.",
+    "effort": "3 to 10 hours.",
+    "evidence": "One named founder, two posts.",
+    "durability": "Platform rules may close it."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 10000,
+    "basis": "annual"
+   },
+   "hours_per_week": 5,
+   "evidence": [
+    {
+     "url": "https://dev.to/jord1amat/every-app-is-an-api-now-what-i-hand-to-claude-through-the-browser-5c37",
+     "source": "Dev.to",
+     "date": "2026-12-14",
+     "claim": "Claude opens LinkedIn logged in as him, checks profiles, sends a few requests a day"
+    },
+    {
+     "url": "https://dev.to/jord1amat/stop-prompting-start-scheduling-how-i-put-claude-to-work-on-its-own-2e9n",
+     "source": "Dev.to",
+     "date": "2026-12-07",
+     "claim": "Up to 50 outreach messages a day per account on a schedule"
+    }
+   ]
+  },
+  {
+   "id": "chat-groups-to-labelled-ledger-hourly",
+   "title": "Busy business chat groups turned hourly into a labelled ledger by Claude",
+   "aliases": [
+    "register reader",
+    "small business scheduled agents"
+   ],
+   "category": "career",
+   "pitch": "A small-business operator runs scheduled Claude agents that turn two busy chat groups into a labelled ledger every hour and check handwritten register totals before updating a spreadsheet. It could be sold as a service to shops that run on WhatsApp.",
+   "first_step": "Export one week of a group chat and ask Claude to turn orders and payments into a table.",
+   "scores": {
+    "fit": 12,
+    "upside": 6,
+    "time_to_dollar": 10,
+    "effort": 11,
+    "evidence": 4,
+    "durability": 6
+   },
+   "total": 49,
+   "reasons": {
+    "fit": "Learnable ops work.",
+    "upside": "1 to 3 hours a week.",
+    "time_to_dollar": "Weeks.",
+    "effort": "A few hours.",
+    "evidence": "One author describing a running setup.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 22500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 3,
+   "evidence": [
+    {
+     "url": "https://dev.to/tirumala_rao_42902c822616/claude-for-a-small-business-owner-the-first-five-jobs-to-hand-it-and-what-to-keep-manual-2j8k",
+     "source": "Dev.to",
+     "date": "2026-12-14",
+     "claim": "Hourly collector turns two chat groups into a labelled ledger; register reader checks handwritten totals"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50763257",
+     "source": "Hacker News",
+     "date": "2026-12-04",
+     "claim": "A husband tried Claude on WhatsApp copying for his wife's business and found it three times slower"
+    }
+   ]
+  },
+  {
+   "id": "blog-post-interview-skill",
+   "title": "Blog posts drafted by a Claude skill that interviews you first",
+   "aliases": [
+    "blog-writing plugin"
+   ],
+   "category": "career",
+   "pitch": "A developer built a Claude Code skill that interviews him and lints the draft against 75 rules, so posts keep his voice; he went from barely writing to regular posts. A PM between roles can publish thought pieces without AI voice.",
+   "first_step": "Write five interview questions into a skill and draft one post on a past product launch.",
+   "scores": {
+    "fit": 11,
+    "upside": 5,
+    "time_to_dollar": 12,
+    "effort": 12,
+    "evidence": 3,
+    "durability": 7
+   },
+   "total": 50,
+   "reasons": {
+    "fit": "Generic writing help.",
+    "upside": "1 to 3 hours.",
+    "time_to_dollar": "First post.",
+    "effort": "Low.",
+    "evidence": "One author.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 7500,
+    "high": 15000,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 1,
+   "evidence": [
+    {
+     "url": "https://dev.to/jpster/i-stopped-asking-ai-for-blog-posts-and-built-a-skill-that-interviews-me-51hh",
+     "source": "Dev.to",
+     "date": "2026-12-05",
+     "claim": "Skill interviews him and tests posts against 75 rules"
+    },
+    {
+     "url": "https://github.com/J-Pster/pster-plugins",
+     "source": "GitHub",
+     "date": "2026-12-05",
+     "claim": "Open plugin repo"
+    }
+   ]
+  },
+  {
+   "id": "github-portfolio-polished-with-claude",
+   "title": "GitHub profile and projects polished step by step with Claude",
+   "aliases": [
+    "profile readme"
+   ],
+   "category": "career",
+   "pitch": "A student used Claude to write a profile README, add a project board and document forgotten projects, turning an empty GitHub into a portfolio. A PM can do the same for side projects before applying.",
+   "first_step": "Ask Claude to draft a profile README and one project description tonight.",
+   "scores": {
+    "fit": 9,
+    "upside": 5,
+    "time_to_dollar": 13,
+    "effort": 14,
+    "evidence": 3,
+    "durability": 6
+   },
+   "total": 50,
+   "reasons": {
+    "fit": "Generic.",
+    "upside": "Small edge.",
+    "time_to_dollar": "Immediate.",
+    "effort": "Minutes.",
+    "evidence": "One student.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 1500,
+    "high": 3750,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 0.2,
+   "evidence": [
+    {
+     "url": "https://dev.to/sahananangadidroid/how-i-built-and-polished-my-github-portfolio-with-claude-as-my-guide-4knh",
+     "source": "Dev.to",
+     "date": "2026-12-11",
+     "claim": "Empty profile turned into README, expense tracker and project board"
+    },
+    {
+     "url": "https://dev.to/sahananangadidroid",
+     "source": "Dev.to",
+     "date": "2026-12-11",
+     "claim": "Author's dev.to profile with the post"
+    }
+   ]
+  },
+  {
+   "id": "talk-videos-transcribed-into-obsidian-brain",
+   "title": "1,047 recorded talks transcribed into an Obsidian vault Claude reads",
+   "aliases": [
+    "1,921 hours of talks"
+   ],
+   "category": "career",
+   "pitch": "A speaker turned 1,047 videos of his own talks, about 1,921 hours, into text files that Claude Code reads so he stops re-explaining himself. A PM could do the same with recorded demos and reviews.",
+   "first_step": "Transcribe your last ten recorded presentations into a folder and point Claude at it.",
+   "scores": {
+    "fit": 8,
+    "upside": 5,
+    "time_to_dollar": 9,
+    "effort": 10,
+    "evidence": 5,
+    "durability": 7
+   },
+   "total": 44,
+   "reasons": {
+    "fit": "Not a strength for him.",
+    "upside": "1 to 3 hours.",
+    "time_to_dollar": "Weeks.",
+    "effort": "Setup heavy.",
+    "evidence": "One named author with numbers.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 3750,
+    "high": 7500,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 1,
+   "evidence": [
+    {
+     "url": "https://dev.to/hisashispace/claude-code-obsidian-i-turned-1047-videos-of-my-talks-into-a-brain-it-reads-1aoo",
+     "source": "Dev.to",
+     "date": "2026-12-10",
+     "claim": "1,047 videos, about 1,921 hours, rebuilt every 20 minutes"
+    },
+    {
+     "url": "https://dev.to/hisashispace",
+     "source": "Dev.to",
+     "date": "2026-12-10",
+     "claim": "Author's dev.to profile with the post"
+    }
+   ]
+  },
+  {
+   "id": "terrace-roof-designed-with-claude-code",
+   "title": "Terrace roof designed and built with help from Claude Code",
+   "aliases": [
+    "diy terrace roof"
+   ],
+   "category": "home",
+   "pitch": "A Reddit user reported building a terrace roof with Claude Code, shared to HN. DIY projects get calculations and plans without hiring a designer.",
+   "first_step": "Ask Claude for a materials list and load check for one small backyard project.",
+   "scores": {
+    "fit": 10,
+    "upside": 4,
+    "time_to_dollar": 10,
+    "effort": 10,
+    "evidence": 2,
+    "durability": 7
+   },
+   "total": 43,
+   "reasons": {
+    "fit": "Generic home help.",
+    "upside": "Small.",
+    "time_to_dollar": "Weeks.",
+    "effort": "Project-based.",
+    "evidence": "One post, title only.",
+    "durability": "Durable."
+   },
+   "dollars": {
+    "low": 1500,
+    "high": 3750,
+    "basis": "annual, hours saved x 150 x 50"
+   },
+   "hours_per_week": 2,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50835753",
+     "source": "Hacker News",
+     "date": "2026-12-10",
+     "claim": "I've build a terrace roof with Claude Code"
+    },
+    {
+     "url": "https://www.reddit.com/r/ClaudeCode/comments/1yhdn1y/ive_build_a_terrace_roof_with_claude_code/",
+     "source": "r/ClaudeCode",
+     "date": "2026-12-10",
+     "claim": "Original post, not readable from the sandbox"
+    }
+   ]
+  },
+  {
+   "id": "client-editable-claude-code-site-hosting",
+   "title": "Hosting for Claude Code-built client sites with a chat CMS clients can edit",
+   "aliases": [
+    "heyweb"
+   ],
+   "category": "earn",
+   "pitch": "A developer built heyweb so his designer wife can deploy Claude Code sites and let clients edit them through a permissioned chat CMS; the first site is free. It is a service for web designers, not a natural fit.",
+   "first_step": "Skip unless you sell sites; otherwise try one free deploy.",
+   "scores": {
+    "fit": 8,
+    "upside": 8,
+    "time_to_dollar": 8,
+    "effort": 9,
+    "evidence": 4,
+    "durability": 5
+   },
+   "total": 42,
+   "reasons": {
+    "fit": "Design is a weak spot.",
+    "upside": "$1k to $10k.",
+    "time_to_dollar": "Weeks.",
+    "effort": "3 to 10 hours.",
+    "evidence": "One named builder.",
+    "durability": "Crowds fast."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 10000,
+    "basis": "annual"
+   },
+   "hours_per_week": 5,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50783722",
+     "source": "Hacker News",
+     "date": "2026-12-06",
+     "claim": "Built for his designer wife; clients edit via chat with permissions"
+    },
+    {
+     "url": "https://heyweb.ai/",
+     "source": "heyweb.ai",
+     "date": "2026-12-06",
+     "claim": "Product page"
+    }
+   ]
+  },
+  {
+   "id": "hyperframes-animated-explainer-videos",
+   "title": "Animated explainer videos generated by Claude with HyperFrames and a cloned voice",
+   "aliases": [
+    "60-second explainer skill",
+    "remotion reels"
+   ],
+   "category": "earn",
+   "pitch": "The AI Maker built a skill that turns a topic into a 60-second animated explainer in 35 styles, and a creator with a 13.5M-view reel compared Claude Code Remotion output with his own. Video is a weak spot for Stephen.",
+   "first_step": "Skip; video production is a weak spot.",
+   "scores": {
+    "fit": 5,
+    "upside": 7,
+    "time_to_dollar": 8,
+    "effort": 9,
+    "evidence": 7,
+    "durability": 5
+   },
+   "total": 41,
+   "reasons": {
+    "fit": "Video production is a weak spot.",
+    "upside": "$1k to $10k.",
+    "time_to_dollar": "Weeks.",
+    "effort": "3 to 10 hours.",
+    "evidence": "Two named creators.",
+    "durability": "Crowding."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 8000,
+    "basis": "annual"
+   },
+   "hours_per_week": 6,
+   "evidence": [
+    {
+     "url": "https://aimaker.substack.com/p/animated-explainer-video-ai",
+     "source": "The AI Maker",
+     "date": "2026-12-10",
+     "claim": "Skill generating 60-second animated explainers in 35 visual styles"
+    },
+    {
+     "url": "https://dev.to/keyframes/i-put-a-one-line-claude-code-video-next-to-my-135m-view-reel-4-pictures-in-10-seconds-vs-6-in-one-4e8p",
+     "source": "Dev.to",
+     "date": "2026-12-10",
+     "claim": "One-line Claude Code video set next to a 13.5M-view reel"
+    }
+   ]
+  },
+  {
+   "id": "autocomplete-gap-claude-skills",
+   "title": "Unbuilt Claude skills found by mining Google autocomplete against GitHub",
+   "aliases": [
+    "31 skills nobody made"
+   ],
+   "category": "earn",
+   "pitch": "A newsletter operator queried Google autocomplete for 'claude skill for...', counted GitHub competition for 470 topics, and built 31 skills for the gaps. It is a data-driven demand method, but no revenue is reported.",
+   "first_step": "Run the autocomplete-versus-GitHub count for 'claude skill for compliance' topics.",
+   "scores": {
+    "fit": 15,
+    "upside": 4,
+    "time_to_dollar": 6,
+    "effort": 10,
+    "evidence": 3,
+    "durability": 4
+   },
+   "total": 42,
+   "reasons": {
+    "fit": "Uses his data instinct.",
+    "upside": "Under $1k shown.",
+    "time_to_dollar": "Months.",
+    "effort": "A few hours.",
+    "evidence": "One account, no revenue.",
+    "durability": "Gaps fill quickly."
+   },
+   "dollars": {
+    "low": 0,
+    "high": 2000,
+    "basis": "annual"
+   },
+   "hours_per_week": 4,
+   "evidence": [
+    {
+     "url": "https://dev.to/skillwrightlabs/i-mined-google-autocomplete-for-claude-skill-for-and-built-31-skills-nobody-had-made-yet-1nhl",
+     "source": "Dev.to",
+     "date": "2026-12-12",
+     "claim": "About 470 searched topics ranked by GitHub competition; 31 skills built"
+    },
+    {
+     "url": "https://dev.to/skillwrightlabs",
+     "source": "Dev.to",
+     "date": "2026-12-12",
+     "claim": "Author's dev.to profile with the post"
+    }
+   ]
+  },
+  {
+   "id": "support-agent-for-side-project",
+   "title": "Customer support for a 200k-WAU side project run by a Claude-built agent",
+   "aliases": [
+    "onbox",
+    "bingers support"
+   ],
+   "category": "earn",
+   "pitch": "A founder whose TV tracker reached 200k weekly users and 50 support requests a day built a support agent from Claude Code that learns from message history and escalates unknowns. It now sells as Onbox.",
+   "first_step": "If you run any app, export 50 support emails and ask Claude to draft replies for each.",
+   "scores": {
+    "fit": 8,
+    "upside": 8,
+    "time_to_dollar": 7,
+    "effort": 9,
+    "evidence": 4,
+    "durability": 5
+   },
+   "total": 41,
+   "reasons": {
+    "fit": "No current edge.",
+    "upside": "$1k to $10k.",
+    "time_to_dollar": "Months.",
+    "effort": "3 to 10 hours.",
+    "evidence": "One founder with numbers.",
+    "durability": "Crowded."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 10000,
+    "basis": "annual"
+   },
+   "hours_per_week": 5,
+   "evidence": [
+    {
+     "url": "https://news.ycombinator.com/item?id=50821990",
+     "source": "Hacker News",
+     "date": "2026-12-09",
+     "claim": "200k WAU side project sending about 50 support requests a day"
+    },
+    {
+     "url": "https://www.onbox.ing/en",
+     "source": "onbox.ing",
+     "date": "2026-12-09",
+     "claim": "Product page"
+    }
+   ]
+  },
+  {
+   "id": "client-website-built-slice-by-slice",
+   "title": "Client websites built one slice at a time with Claude Code",
+   "aliases": [
+    "one slice prompts"
+   ],
+   "category": "earn",
+   "pitch": "A freelance builder asks Claude Code for one slice of a client site at a time, such as a working form or a fast photo, instead of a whole site, to avoid fake testimonials and silent forms. Web freelancing is not Stephen's edge.",
+   "first_step": "Skip unless taking web clients.",
+   "scores": {
+    "fit": 7,
+    "upside": 8,
+    "time_to_dollar": 9,
+    "effort": 8,
+    "evidence": 3,
+    "durability": 5
+   },
+   "total": 40,
+   "reasons": {
+    "fit": "Design-heavy.",
+    "upside": "$1k to $10k.",
+    "time_to_dollar": "Weeks.",
+    "effort": "3 to 10 hours.",
+    "evidence": "One author.",
+    "durability": "Crowded."
+   },
+   "dollars": {
+    "low": 1000,
+    "high": 10000,
+    "basis": "annual"
+   },
+   "hours_per_week": 6,
+   "evidence": [
+    {
+     "url": "https://dev.to/bishal_paul_ai/i-dont-ask-claude-code-for-a-website-i-ask-for-one-slice-39p9",
+     "source": "Dev.to",
+     "date": "2026-12-13",
+     "claim": "Never asks for the whole site; one slice per prompt"
+    },
+    {
+     "url": "https://dev.to/bishal_paul_ai",
+     "source": "Dev.to",
+     "date": "2026-12-13",
+     "claim": "Author's dev.to profile with the post"
+    }
+   ]
+  },
+  {
+   "id": "ai-album-claude-suno-distrokid",
+   "title": "Nine-song album co-written with Claude, made in Suno, released on DistroKid",
+   "aliases": [
+    "great southern brood"
+   ],
+   "category": "earn",
+   "pitch": "A writer used Claude to shape a sound, story and lyrics, turned each song into a Suno prompt, and released a nine-track album through DistroKid. It is fun, but no revenue is reported and it is far from Stephen's skills.",
+   "first_step": "Skip.",
+   "scores": {
+    "fit": 4,
+    "upside": 3,
+    "time_to_dollar": 10,
+    "effort": 9,
+    "evidence": 5,
+    "durability": 3
+   },
+   "total": 34,
+   "reasons": {
+    "fit": "Creative work far from his strengths.",
+    "upside": "Under $1k.",
+    "time_to_dollar": "Weeks.",
+    "effort": "A few hours.",
+    "evidence": "One named person.",
+    "durability": "Saturating."
+   },
+   "dollars": {
+    "low": 0,
+    "high": 500,
+    "basis": "annual"
+   },
+   "hours_per_week": 4,
+   "evidence": [
+    {
+     "url": "https://jordankrueger.com/blog/ai-album-most-fun/",
+     "source": "jordankrueger.com",
+     "date": "2026-12-14",
+     "claim": "Nine-song album made with Claude and Suno"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=50890082",
+     "source": "Hacker News",
+     "date": "2026-12-14",
+     "claim": "HN submission"
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,10 @@
 {
+  "beancount-ledger-reconciled-by-claude": {
+    "vote": "no",
+    "reason": null,
+    "outcome": "",
+    "at": "2026-12-08T06:19:27.791Z"
+  },
   "claude-code-growth-operating-system": {
     "vote": "interested",
     "reason": null,
@@ -64,6 +70,12 @@
     "reason": null,
     "outcome": "",
     "at": "2026-11-20T18:06:09.641Z"
+  },
+  "law-practice-claude-plugin-for-spouse": {
+    "vote": "no",
+    "reason": null,
+    "outcome": "",
+    "at": "2026-12-08T06:19:57.672Z"
   },
   "legislation-versioned-in-git": {
     "vote": "no",
