@@ -11,7 +11,7 @@ Reddit's RSS feeds ended on 2026-11-13, its `.json` endpoints return 403 from th
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
 | r/ClaudeAI | reddit | 1 | reddit | claude, "claude code", revenue, "saved me", clients | active | 0 | |
-| r/ClaudeCode | reddit | 1 | reddit | revenue, MRR, clients, "built a", "saved me" | active | 1 | |
+| r/ClaudeCode | reddit | 1 | reddit | revenue, MRR, clients, "built a", "saved me" | active | 0 | |
 | r/Anthropic | reddit | 1 | reddit | claude, "use case", revenue | active | 0 | |
 | r/claude | reddit | 1 | reddit | "use claude", revenue, "saved me" | active | 0 | |
 | r/claudexplorers | reddit | 1 | reddit | planning, family, kids, "saved me", workflow | active | 0 | |
@@ -85,27 +85,27 @@ Used when `TAVILY_API_KEY` is set on the cloud environment. Each query is restri
 
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
-| Google: Claude money | search | 1 | tavily | "claude code" (MRR OR revenue OR clients OR "paying customers") | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude built | search | 1 | tavily | "built with claude" OR "claude code" ("I built" OR shipped OR launched) | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude saved time | search | 1 | tavily | claude ("saved me" OR "hours a week" OR "my workflow") | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude freelance | search | 1 | tavily | claude (upwork OR freelance OR consulting OR clients) | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude family | search | 1 | tavily | claude (kids OR family OR parenting OR household OR "meal plan") | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude planning | search | 1 | tavily | claude (budget OR trip OR itinerary OR schedule OR "weekly review") | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude agents | search | 1 | tavily | claude (agent OR automation OR n8n OR MCP) (clients OR revenue OR "saved me") | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude data work | search | 1 | tavily | claude (dashboard OR SQL OR "data pipeline" OR analytics OR PRD) ("I built" OR "saved me") | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude side project | search | 1 | tavily | claude ("side project" OR "micro saas" OR "indie") (users OR revenue) | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
-| Google: Claude content | search | 2 | tavily | claude (newsletter OR substack OR youtube OR etsy) (revenue OR subscribers OR sales) | active | 0 | W52: Tavily returned 0 reddit.com results for every query (10 row queries plus 3 checks); key works without the domain filter; Reddit not covered |
+| Google: Claude money | search | 1 | tavily | "claude code" (MRR OR revenue OR clients OR "paying customers") | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude built | search | 1 | tavily | "built with claude" OR "claude code" ("I built" OR shipped OR launched) | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude saved time | search | 1 | tavily | claude ("saved me" OR "hours a week" OR "my workflow") | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude freelance | search | 1 | tavily | claude (upwork OR freelance OR consulting OR clients) | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude family | search | 1 | tavily | claude (kids OR family OR parenting OR household OR "meal plan") | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude planning | search | 1 | tavily | claude (budget OR trip OR itinerary OR schedule OR "weekly review") | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude agents | search | 1 | tavily | claude (agent OR automation OR n8n OR MCP) (clients OR revenue OR "saved me") | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude data work | search | 1 | tavily | claude (dashboard OR SQL OR "data pipeline" OR analytics OR PRD) ("I built" OR "saved me") | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude side project | search | 1 | tavily | claude ("side project" OR "micro saas" OR "indie") (users OR revenue) | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
+| Google: Claude content | search | 2 | tavily | claude (newsletter OR substack OR youtube OR etsy) (revenue OR subscribers OR sales) | active | 0 | W53: Tavily with include_domains reddit.com returned 0 results for 6 row queries plus 1 check; Reddit not covered |
 
 ## Forums and aggregators
 
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
-| Hacker News | forum | 1 | hn | claude, "claude code", anthropic | active | 10 | W52: Algolia API read (claude, claude code, anthropic stories plus ask_hn, show_hn; 509 stories) with URL-encoded numericFilters (raw > now returns 400), plus item text and comment trees |
-| Indie Hackers | forum | 1 | search | site:indiehackers.com claude | active | 0 | W52: search found one undated post; page returned 403 |
-| Product Hunt | forum | 1 | search | site:producthunt.com "claude code" OR "built with claude" | active | 0 | W52: search found no in-window first-hand pages |
-| Medium | blog | 2 | search | site:medium.com claude (earned OR revenue OR "saved me" OR clients) | active | 0 | W52: search found no in-window first-hand pages |
-| Dev.to | blog | 2 | rss | https://dev.to/feed/tag/claude | active | 24 | W52: dev.to API by 13 tags, 6,588 in-window posts; API returned 429 partway |
-| LinkedIn | social | 2 | search | site:linkedin.com/posts claude (revenue OR clients OR "saved me") | active | 0 | W52: search found no in-window first-hand pages |
+| Hacker News | forum | 1 | hn | claude, "claude code", anthropic | active | 18 | W53: Algolia API (claude, claude code, anthropic stories plus ask_hn, show_hn; 569 stories) with item text and comment trees |
+| Indie Hackers | forum | 1 | search | site:indiehackers.com claude | active | 1 | W53: read through Tavily (start_date filter); direct fetch returns 403 |
+| Product Hunt | forum | 1 | search | site:producthunt.com "claude code" OR "built with claude" | active | 0 | W53: Tavily found launch pages only, no first-hand reports |
+| Medium | blog | 2 | search | site:medium.com claude (earned OR revenue OR "saved me" OR clients) | active | 3 | W53: read through Tavily (start_date filter) |
+| Dev.to | blog | 2 | rss | https://dev.to/feed/tag/claude | active | 24 | W53: dev.to API /articles/latest by tag; 5,641 in-window posts, 1,975 on Claude |
+| LinkedIn | social | 2 | search | site:linkedin.com/posts claude (revenue OR clients OR "saved me") | active | 1 | W53: read through Tavily (start_date filter) |
 
 ## Newsletters
 
@@ -113,42 +113,42 @@ Read the feed, keep items dated in the window. When a feed fails, search `site:<
 
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
-| One Useful Thing | newsletter | 1 | rss | https://www.oneusefulthing.org/feed | active | 0 | W52: feed read; no in-window items |
-| Every | newsletter | 1 | search | site:every.to claude | active | 0 | W52: search found no in-window first-hand pages |
-| Latent Space | newsletter | 1 | rss | https://www.latent.space/feed | active | 0 | W52: feed read; news roundups, no first-hand items |
-| Lenny's Newsletter | newsletter | 1 | rss | https://www.lennysnewsletter.com/feed | active | 0 | W52: feed read; no first-hand Claude items in window |
-| Product Growth | newsletter | 1 | rss | https://news.aakashg.com/feed | active | 1 | W52: feed read directly |
-| Product with Attitude | newsletter | 1 | rss | https://karozieminski.substack.com/feed | active | 0 | W52: feed read; no first-hand items |
-| The AI Maker | newsletter | 1 | rss | https://aimaker.substack.com/feed | active | 2 | W52: feed read directly |
-| The Pragmatic Engineer | newsletter | 1 | rss | https://newsletter.pragmaticengineer.com/feed | active | 0 | W52: feed read; no first-hand items |
-| Simon Willison's weblog | blog | 1 | rss | https://simonwillison.net/atom/everything/ | active | 0 | W52: feed read; no first-hand Claude items |
-| Ben's Bites | newsletter | 1 | rss | https://www.bensbites.com/feed | active | 0 | W52: feed read; no first-hand items |
-| The Rundown AI | newsletter | 1 | search | site:therundown.ai claude | active | 0 | W52: not searched separately; related search rows found nothing in window |
-| Superhuman AI | newsletter | 1 | search | site:superhuman.ai claude | active | 0 | W52: not searched separately; related search rows found nothing in window |
-| The Neuron | newsletter | 1 | search | site:theneurondaily.com claude | active | 0 | W52: not searched separately; related search rows found nothing in window |
-| Starter Story | newsletter | 1 | search | site:starterstory.com claude | active | 0 | W52: search found no in-window first-hand pages |
-| Growth Unhinged | newsletter | 1 | search | site:growthunhinged.com claude | active | 0 | W52: not searched separately; related search rows found nothing in window |
-| Justin Welsh | newsletter | 1 | search | site:justinwelsh.me claude | active | 0 | W52: not searched separately; related search rows found nothing in window |
-| Behind the Craft | newsletter | 1 | rss | https://creatoreconomy.so/feed | active | 1 | W52: feed read directly (Duet episode paywalled after summary) |
+| One Useful Thing | newsletter | 1 | rss | https://www.oneusefulthing.org/feed | active | 0 | W53: feed read; one in-window item, demos not user reports |
+| Every | newsletter | 1 | search | site:every.to claude | active | 0 | W53: Tavily found the IRS app podcast (government work), no small-team report |
+| Latent Space | newsletter | 1 | rss | https://www.latent.space/feed | active | 0 | W53: feed read; news and interviews, no first-hand items |
+| Lenny's Newsletter | newsletter | 1 | rss | https://www.lennysnewsletter.com/feed | active | 0 | W53: feed read; no first-hand Claude items in window |
+| Product Growth | newsletter | 1 | rss | https://news.aakashg.com/feed | active | 0 | W53: feed read; guides, no first-hand outcome |
+| Product with Attitude | newsletter | 1 | rss | https://karozieminski.substack.com/feed | active | 0 | W53: feed read; no first-hand Claude items |
+| The AI Maker | newsletter | 1 | rss | https://aimaker.substack.com/feed | active | 0 | W53: feed read; no first-hand outcome items |
+| The Pragmatic Engineer | newsletter | 1 | rss | https://newsletter.pragmaticengineer.com/feed | active | 0 | W53: feed read; no first-hand items |
+| Simon Willison's weblog | blog | 1 | rss | https://simonwillison.net/atom/everything/ | active | 0 | W53: feed read; no first-hand Claude items |
+| Ben's Bites | newsletter | 1 | rss | https://www.bensbites.com/feed | active | 0 | W53: feed read; no in-window items |
+| The Rundown AI | newsletter | 1 | search | site:therundown.ai claude | active | 0 | W53: Tavily site search; news only |
+| Superhuman AI | newsletter | 1 | search | site:superhuman.ai claude | active | 0 | W53: Tavily site search; news only |
+| The Neuron | newsletter | 1 | search | site:theneurondaily.com claude | active | 0 | W53: Tavily site search; news only |
+| Starter Story | newsletter | 1 | search | site:starterstory.com claude | active | 0 | W53: Tavily found one story, Claude not central |
+| Growth Unhinged | newsletter | 1 | search | site:growthunhinged.com claude | active | 0 | W53: Tavily site search; no in-window pages |
+| Justin Welsh | newsletter | 1 | search | site:justinwelsh.me claude | active | 0 | W53: Tavily site search; no in-window pages |
+| Behind the Craft | newsletter | 1 | rss | https://creatoreconomy.so/feed | active | 0 | W53: feed read; Duet use cases from an Anthropic lead, not a user report |
 
 ## Anthropic first-party
 
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
-| Customer stories | anthropic | 1 | fetch | https://www.anthropic.com/customers | active | 0 | W52: /customers redirects to claude.com/customers; no dated user stories |
-| News | anthropic | 1 | fetch | https://www.anthropic.com/news | active | 0 | W52: page read; model, policy and research news, no user reports |
-| Economic Index | anthropic | 1 | fetch | https://www.anthropic.com/research | active | 0 | W52: research page read; studies, not user reports |
-| Claude Code changelog | anthropic | 1 | fetch | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md | active | 0 | W52: read 2.1.353 |
+| Customer stories | anthropic | 1 | fetch | https://www.anthropic.com/customers | active | 0 | W53: /customers redirects to claude.com/customers; no dated user stories |
+| News | anthropic | 1 | fetch | https://www.anthropic.com/news | active | 0 | W53: page read; model, policy and science news |
+| Economic Index | anthropic | 1 | fetch | https://www.anthropic.com/research | active | 0 | W53: research page read; studies, not user reports |
+| Claude Code changelog | anthropic | 1 | fetch | https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md | active | 0 | W53: read 2.1.358 |
 
 ## Social and video, search only
 
 | source | type | tier | how_read | queries | status | last_yield | note |
 |---|---|---|---|---|---|---|---|
-| X revenue threads | social | 2 | search | site:x.com "claude code" (MRR OR revenue OR "$" OR clients) | active | 0 | W52: not searched separately; one X thread cited via HN |
-| X accounts | social | 2 | search | site:x.com (alexalbert__ OR bcherny OR levelsio OR marc_louvion OR gregisenberg OR swyx OR emollick OR danshipper OR simonw) claude | active | 0 | W52: not searched separately |
-| YouTube | video | 2 | search | site:youtube.com "claude code" (business OR money OR "per month" OR clients) | active | 1 | W52: search found no in-window first-hand pages; one video cited via HN |
-| YouTube channels | video | 2 | search | site:youtube.com claude (Greg Isenberg OR "Starter Story" OR "AI Jason" OR "Matt Wolfe" OR "Riley Brown" OR "Cole Medin" OR IndyDevDan OR "Nate Herk" OR "Craig Hewitt" OR "Matthew Berman") | active | 0 | W52: not searched separately |
-| Podcasts | audio | 2 | search | ("How I AI" OR "Lenny's Podcast" OR "My First Million" OR "Latent Space" OR "AI & I" OR "Indie Hackers Podcast" OR "Startup Ideas Podcast") claude | active | 0 | W52: not searched separately |
+| X revenue threads | social | 2 | search | site:x.com "claude code" (MRR OR revenue OR "$" OR clients) | active | 1 | W53: read through Tavily (start_date filter) |
+| X accounts | social | 2 | search | site:x.com (alexalbert__ OR bcherny OR levelsio OR marc_louvion OR gregisenberg OR swyx OR emollick OR danshipper OR simonw) claude | active | 0 | W53: not searched separately |
+| YouTube | video | 2 | search | site:youtube.com "claude code" (business OR money OR "per month" OR clients) | active | 4 | W53: read through Tavily (start_date filter) |
+| YouTube channels | video | 2 | search | site:youtube.com claude (Greg Isenberg OR "Starter Story" OR "AI Jason" OR "Matt Wolfe" OR "Riley Brown" OR "Cole Medin" OR IndyDevDan OR "Nate Herk" OR "Craig Hewitt" OR "Matthew Berman") | active | 0 | W53: not searched separately |
+| Podcasts | audio | 2 | search | ("How I AI" OR "Lenny's Podcast" OR "My First Million" OR "Latent Space" OR "AI & I" OR "Indie Hackers Podcast" OR "Startup Ideas Podcast") claude | active | 0 | W53: not searched separately |
 
 ## Demand side, monthly
 
@@ -164,3 +164,4 @@ Read the feed, keep items dated in the window. When a feed fails, search `site:<
 ## Excluded platforms
 
 Discord, Skool, Slack, and Facebook groups are not readable by the routine. TikTok has no readable transcripts. Content-farm domains that repackage the same claims are dropped when seen. Excluded domains: fbpe.org.
+
